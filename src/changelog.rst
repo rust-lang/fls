@@ -74,6 +74,12 @@ Add ``raw`` as a weak keyword:
 
 - New paragraph: :p:`fls_lJbhMZvQcuQh`
 
+Improve explanations for :t:`memory size` and the related limits, changing these paragraphs:
+
+- :p:`fls_B5cmkWfD5GNt`
+- :p:`fls_uhwpuv6cx4ip`
+- :p:`fls_xuuFKmm181bs`
+
 Fix the broken links to the declaration of ``PrintOnDrop``:
 
 - New paragraph: :p:`fls_c9CzyanZBswd`
