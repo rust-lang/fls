@@ -60,6 +60,12 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Improve explanations for :t:`memory size` and the related limits, changing these paragraphs:
+
+- :p:`fls_B5cmkWfD5GNt`
+- :p:`fls_uhwpuv6cx4ip`
+- :p:`fls_xuuFKmm181bs`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
