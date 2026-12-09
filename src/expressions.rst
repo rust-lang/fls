@@ -367,8 +367,7 @@ program flow to diverge from the normal :t:`evaluation` order.
   :t:`[Return expression]s`,
 
 * :dp:`fls_fU91m6DCB0ip`
-  :t:`[Loop expression]s` that are not the target of any
-  :t:`[break expression]s`,
+  :t:`[Infinite loop expression]s` that are not the target of any :t:`[break expression]s`,
 
 * :dp:`fls_4wDpAHhnWZAB`
   :t:`[Call expression]s` and :t:`[method call expression]s` if the :t:`return
@@ -682,20 +681,8 @@ A :t:`block expression` :t:`diverges <diverging expression>` when all reachable 
 :dp:`fls_u4gj2lnkq9ub`
 The :t:`type` of a :t:`block expression` is determined as follows:
 
-* :dp:`fls_ltEygvWDtHXE`
-  If the :t:`block expression` contains at least one :t:`break expression` and
-  has a :t:`tail expression`, then the :t:`type` is the :t:`unified type` of
-  the :t:`[break type]s` of all :t:`[break expression]s` and the :t:`type` of the
-  :t:`tail expression`.
-
-* :dp:`fls_97v4fnekrRXI`
-  Otherwise, if the :t:`block expression` contains at least one
-  :t:`break expression`, then the :t:`type` is the :t:`unified type` of the
-  :t:`[break type]s` of all :t:`[break expression]s`.
-
 * :dp:`fls_ob76y2ymdd27`
-  Otherwise, if the :t:`block expression` has a :t:`tail expression`, then the
-  :t:`type` is the :t:`type` of the :t:`tail expression`.
+  If the :t:`block expression` has a :t:`tail expression`, then the :t:`type` is the :t:`type` of the :t:`tail expression`.
 
 * :dp:`fls_jGVzDuOVW7jB`
   Otherwise, if the :t:`block expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
@@ -706,15 +693,8 @@ The :t:`type` of a :t:`block expression` is determined as follows:
 :dp:`fls_1hzup0sf8l7l`
 The :t:`value` of a :t:`block expression` is determined as follows:
 
-* :dp:`fls_kKZPKvJ902cw`
-  If the :t:`block expression` contains at least one :t:`break expression` and
-  a :t:`break expression` broke out the :t:`block expression`, then the
-  :t:`value` is the :t:`break value` of the :t:`break expression` that
-  broke out of the :t:`block expression`.
-
 * :dp:`fls_9nmssjseq3jt`
-  Otherwise, if the :t:`block expression` has a :t:`tail expression`, then the
-  :t:`value` is the :t:`value` of the :t:`tail expression`.
+  If the :t:`block expression` has a :t:`tail expression`, then the :t:`value` is the :t:`value` of the :t:`tail expression`.
 
 * :dp:`fls_8j1GrSKOfIHo`
   Otherwise, if the :t:`block expression` :t:`diverges <diverging expression>`, then there is no :t:`value`.
@@ -3802,9 +3782,6 @@ Loop Expressions
 A :t:`loop expression` is an :t:`expression` that evaluates a :t:`block
 expression` continuously as long as some criterion holds true.
 
-:dp:`fls_BjZjuiFnPtFd`
-A :t:`loop body` is the :t:`block expression` of a :t:`loop expression`.
-
 :dp:`fls_eg93m93gvwal`
 An :t:`anonymous loop expression` is a :t:`loop expression` without a
 :t:`label`.
@@ -3812,8 +3789,8 @@ An :t:`anonymous loop expression` is a :t:`loop expression` without a
 :dp:`fls_phpoq9ho8f1v`
 A :t:`labeled loop expression` is a :t:`loop expression` with a :t:`label`.
 
-:dp:`fls_6UKnZYOHFFqF`
-A :t:`loop body` with at least one :t:`break expression` :t:`diverges <diverging expression>` when the :t:`operands` of all :t:`[break expression]s` :t:`diverge <diverging expression>`.
+:dp:`fls_BjZjuiFnPtFd`
+A :t:`loop body` is the :t:`block expression` of a :t:`loop expression`.
 
 :dp:`fls_8zVcHXXkNWol`
 The :t:`type` of the :t:`loop body` is the :t:`type` of its :t:`block expression`.
@@ -3923,31 +3900,25 @@ An :t:`infinite loop expression` is a :t:`loop expression` that continues to
 evaluate its :t:`loop body` indefinitely.
 
 :dp:`fls_vZHch9mMJSEy`
-An :t:`infinite loop expression` :t:`diverges <diverging expression>` when its :t:`loop body` lacks a :t:`break expression`.
+An :t:`infinite loop expression` :t:`diverges <diverging expression>` when its :t:`loop body` lacks an associated :t:`break expression` or when every associated :t:`break expression` has an :t:`operand` that :t:`diverges <diverging expression>`.
 
 :dp:`fls_b314wjbv0zwe`
 The :t:`type` of an :t:`infinite loop expression` is determined as follows:
 
-* :dp:`fls_rpedapxnv8w3`
-  If the :t:`infinite loop expression` does not contain a :t:`break expression`,
-  then the :t:`type` is the :t:`never type`.
-
 * :dp:`fls_wf11yp1jwf53`
-  If the :t:`infinite loop expression` contains at least one
-  :t:`break expression`, then the :t:`type` is the :t:`unified type` of the
-  :t:`[break type]s` of all :t:`[break expression]s`.
+  If the :t:`infinite loop expression` contains at least one associated :t:`break expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s`.
+
+* :dp:`fls_rpedapxnv8w3`
+  Otherwise the :t:`type` is the :t:`never type`.
 
 :dp:`fls_q3qpcf2fz7h`
 The :t:`value` of an :t:`infinite loop expression` is determined as follows:
 
-* :dp:`fls_2ulbzmuuny3g`
-  If the :t:`infinite loop expression` does not contain a :t:`break expression`,
-  then the :t:`value` is the :t:`unit value`.
-
 * :dp:`fls_99imks9hj3kp`
-  If the :t:`infinite loop expression` contains at least one
-  :t:`break expression`, then the :t:`value` is the :t:`break value` of the
-  :t:`break expression` that broke out of the :t:`loop expression`.
+  If the :t:`infinite loop expression` contains at least one associated :t:`break expression`, then the :t:`value` is the :t:`break value` of the associated :t:`break expression` that broke out of the :t:`infinite loop expression`.
+
+* :dp:`fls_2ulbzmuuny3g`
+  Otherwise the :t:`infinite loop expression` has no :t:`value`.
 
 .. rubric:: Dynamic Semantics
 
@@ -3988,11 +3959,38 @@ A :t:`labeled block expression` is a :t:`labeled loop expression` that executes 
 :dp:`fls_Eg5R1XYxXyPp`
 A :t:`labeled block expression` shall appear with a :t:`label`.
 
+:dp:`fls_pGio0SebESDZ`
+A :t:`labeled block expression` :t:`diverges <diverging expression>` when all reachable control flow paths contain a :t:`diverging expression`, unless that :t:`expression` is a :t:`place expression` that is not read from.
+
 :dp:`fls_kCxwOcYfRdIb`
-The :t:`type` of a :t:`labeled block expression` is the :t:`type` of its :t:`loop body`.
+The :t:`type` of a :t:`labeled block expression` is determined as follows:
+
+* :dp:`fls_ltEygvWDtHXE`
+  If the :t:`labeled block expression` contains at least one associated :t:`break expression` and has a :t:`tail expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s` and the :t:`type` of the :t:`tail expression`.
+
+* :dp:`fls_97v4fnekrRXI`
+  Otherwise, if the :t:`labeled block expression` contains at least one associated :t:`break expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s`.
+
+* :dp:`fls_3iKrQQ84trDV`
+  Otherwise, if the :t:`labeled block expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
+
+* :dp:`fls_iULUpMdP0lmI`
+  Otherwise the :t:`type` is the :t:`unit type`.
 
 :dp:`fls_uydW7KsRVxCs`
-The :t:`value` of a :t:`labeled block expression` is the :t:`value` of its :t:`loop body`.
+The :t:`value` of a :t:`labeled block expression` is determined as follows:
+
+* :dp:`fls_kKZPKvJ902cw`
+  If the :t:`labeled block expression` contains at least one associated :t:`break expression` and a :t:`break expression` broke out the :t:`labeled block expression`, then the :t:`value` is the :t:`break value` of the associated :t:`break expression` that broke out of the :t:`labeled block expression`.
+
+* :dp:`fls_xrk6bWAGUyEG`
+  Otherwise, if the :t:`labeled block expression` has a :t:`tail expression`, then the :t:`value` is the :t:`value` of the :t:`tail expression`.
+
+* :dp:`fls_FEtdsTaqacNG`
+  Otherwise, if the :t:`labeled block expression` :t:`diverges <diverging expression>`, then there is no :t:`value`.
+
+* :dp:`fls_NPPlePdTV5xA`
+  Otherwise the :t:`value` is the :t:`unit value`.
 
 .. rubric:: Dynamic Semantics
 
@@ -4172,7 +4170,7 @@ A :t:`break expression` is a :t:`diverging expression` that terminates a :t:`loo
 A :t:`break expression` shall appear within a :t:`loop body`.
 
 :dp:`fls_gnupTkuafKNi`
-If a :t:`break expression` appears within a :t:`labeled block expression`, then the :t:`break expression` shall have a :t:`label indication`.
+A :t:`break expression` without a :t:`label indication` shall not be associated with a :t:`labeled block expression`.
 
 :dp:`fls_7frvr2nm2mcj`
 The :t:`label indication` of a :t:`break expression` shall resolve to the :t:`label` of an enclosing :t:`labeled loop expression`.
@@ -4185,9 +4183,7 @@ A :t:`break expression` without a :t:`label indication` is associated with the
 innermost enclosing :t:`loop expression`.
 
 :dp:`fls_3hI7FU42sVyX`
-If a :t:`break expression` appears within a :t:`loop expression`, then the
-:t:`break expression` shall have an :t:`operand` only when it is associated
-with an :t:`infinite loop`.
+If a :t:`break expression` appears within a :t:`loop expression`, then the :t:`break expression` shall have an :t:`operand` only when it is associated with an :t:`infinite loop` or a :t:`labeled block expression`.
 
 :dp:`fls_dnnq1zym8ii0`
 The :t:`type` of a :t:`break expression` is the :t:`never type`.
@@ -4234,15 +4230,6 @@ If a :t:`break expression` appears within a :t:`loop expression`, then the
    All enclosing :t:`[loop expression]s` upto and including the associated
    :t:`loop expression` are :t:`terminated`.
 
-:dp:`fls_XpFLrL78QMe1`
-If a :t:`break expression` appears within a :t:`labeled loop expression`, then the :t:`evaluation` of the :t:`break expression` proceeds as follows:
-
-#. :dp:`fls_WFAW1PG1YXdM`
-   The :t:`operand` is evaluated.
-
-#. :dp:`fls_AurifMM8RpDp`
-   All enclosing :t:`[labeled loop expression]s` upto and including the associated :t:`labeled loop expression` are terminated.
-
 .. rubric:: Examples
 
 :dp:`fls_32fwis9pxh77`
@@ -4274,7 +4261,7 @@ Continue Expressions
 A :t:`continue expression` is a :t:`diverging expression` that first terminates and then restarts a :t:`loop expression`.
 
 :dp:`fls_wzs6kz9ffqzt`
-A :t:`continue expression` shall appear within a :t:`loop expression` except a :t:`labeled block expression`.
+A :t:`continue expression` shall appear within a :t:`loop expression`.
 
 :dp:`fls_r5ke7b9n7k3s`
 A :t:`continue expression` without a :t:`label indication` is associated with
@@ -4282,6 +4269,9 @@ the innermost enclosing :t:`loop expression`.
 
 :dp:`fls_ckm6i9c3s6j8`
 A :t:`continue expression` with a :t:`label indication` is associated with a :t:`labeled loop expression` whose :t:`label` is indicated by the :t:`label indication`.
+
+:dp:`fls_rZcKOV8WeTl6`
+A :t:`continue expression` shall not be associated with a :t:`labeled block expression`.
 
 :dp:`fls_d0bmw8xiw5nk`
 The :t:`type` of a :t:`continue expression` is the :t:`never type`.
@@ -4494,14 +4484,6 @@ An :t:`if expression` :t:`diverges <diverging expression>` when either its :t:`s
 The :t:`type` of the :t:`subject expression` of an :t:`if expression` shall be
 :t:`type` :c:`bool`.
 
-:dp:`fls_iv9t4nfs4f6w`
-The :t:`type` of an :t:`if expression` is the :t:`type` of its
-:t:`block expression`.
-
-:dp:`fls_i9sxf2q5jjqt`
-The :t:`value` of an :t:`if expression` is the :t:`value` of its
-:t:`block expression`.
-
 :dp:`fls_1e8qer6bh2f3`
 The :t:`type` of an :t:`else expression` is the :t:`type` of its
 :t:`block expression`, :t:`if expression`, or :t:`if let expression`.
@@ -4509,6 +4491,27 @@ The :t:`type` of an :t:`else expression` is the :t:`type` of its
 :dp:`fls_p5pjxk5xfcbx`
 The :t:`value` of an :t:`else expression` is the :t:`value` of its
 :t:`block expression`, :t:`if expression`, or :t:`if let expression`.
+
+:dp:`fls_iv9t4nfs4f6w`
+The :t:`type` of an :t:`if expression` is determined as follows:
+
+* :dp:`fls_K2joRfYeH1wJ`
+  If the :t:`if expression` has an :t:`else expression`, then the :t:`type` is the :t:`unified type` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
+
+* :dp:`fls_LivxyLCucf8D`
+  Otherwise, if the :t:`if expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
+
+* :dp:`fls_PRvlzQZVlGm5`
+  Otherwise the :t:`type` is the :t:`type` of its :t:`block expression`.
+
+:dp:`fls_i9sxf2q5jjqt`
+The :t:`value` of an :t:`if expression` is determined as follows:
+
+* :dp:`fls_NeKVRnfu2F9e`
+  If the :t:`if expression` :t:`diverges <diverging expression>`, then there is no :t:`value`.
+
+* :dp:`fls_tS4Ed0swRv8m`
+  Otherwise the :t:`value` is the the :t:`value` of its :t:`block expression`.
 
 :dp:`fls_mpq7gicosgkt`
 The :t:`type` of an :t:`if expression` and the :t:`type` of an
@@ -4572,13 +4575,29 @@ An :t:`if let expression` is an :t:`expression` that evaluates either a
 :dp:`fls_okVOYzTT6fBK`
 The :t:`expected type` of the :t:`pattern` is the :t:`type` of the :t:`subject let expression`.
 
+:dp:`fls_SfojNT2eCFie`
+An :t:`if let expression` :t:`diverges <diverging expression>` when either its :t:`subject let expression` :t:`diverges <diverging expression>`, or when both its :t:`block expression` and its :t:`else expression` :t:`diverge <diverging expression>`.
+
 :dp:`fls_4vyrufo4qdeg`
-The :t:`type` of an :t:`if let expression` is the :t:`type` of its
-:t:`block expression`.
+The :t:`type` of an :t:`if let expression` is determined as follows:
+
+* :dp:`fls_Qnfsm4lntYL0`
+  If the :t:`if let expression` has an :t:`else expression`, then the :t:`type` is the :t:`unified type` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
+
+* :dp:`fls_u6Ke3BGdrpvc`
+  Otherwise, if the :t:`if let expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
+
+* :dp:`fls_UJ0QyfP35sof`
+  Otherwise the :t:`type` is the :t:`type` of its :t:`block expression`.
 
 :dp:`fls_qfnwwvzxsl3`
-The :t:`value` of an :t:`if let expression` is the :t:`value` of its
-:t:`block expression`.
+The :t:`value` of an :t:`if let expression` is determined as follows:
+
+* :dp:`fls_1S9Rq5YuQ2IW`
+  If the :t:`if let expression` :t:`diverges <diverging expression>`, then there is no :t:`value`.
+
+* :dp:`fls_l7WR3H8H3KAE`
+  Otherwise the :t:`value` is the the :t:`value` of its :t:`block expression`.
 
 :dp:`fls_lEr4iqwdBcbA`
 The :t:`type` of an :t:`if let expression` and the :t:`type` of an

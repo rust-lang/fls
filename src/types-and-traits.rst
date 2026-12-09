@@ -2087,7 +2087,10 @@ the following scenarios:
   To find the common :t:`type` of :t:`array expression` :t:`[operand]s`.
 
 * :dp:`fls_lm0dR3xRvlbx`
-  To find the common :t:`type` for multiple :t:`[break operand]s`.
+  To find the common :t:`type` of the :t:`[break type]s` of all :t:`[break expression]s` associated with an :t:`infinite loop expression`.
+
+* :dp:`fls_KBc4CJTyytUZ`
+  To find the common :t:`type` of the :t:`tail expression` :t:`type` and the :t:`[break type]s` of all :t:`[break expression]s` associated with an :t:`labeled block expression`.
 
 * :dp:`fls_yoreux8tn65x`
   To find the :t:`return type` of a :t:`closure expression` with multiple
