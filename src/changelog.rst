@@ -60,6 +60,10 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Document that negating a literal does not overflow when the result fits:
+
+- Changed paragraph: :p:`fls_CutpaCFCGHQs`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
