@@ -60,6 +60,15 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Desugar inner doc comments in macro invocations and macro inputs too:
+
+- Changed paragraphs:
+
+  - :p:`fls_40xq8Ri1OMZZ`
+  - :p:`fls_nNrs4EC3ff5T`
+  - :p:`fls_vqIZaEl4EKu5`
+  - :p:`fls_AJmPrhHfZo6J`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
