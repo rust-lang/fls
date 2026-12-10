@@ -60,6 +60,10 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Allow carriage returns in comments that are not doc comments:
+
+- Changed paragraph: :p:`fls_6fxcs17n4kw`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
