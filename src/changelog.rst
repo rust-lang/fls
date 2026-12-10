@@ -68,6 +68,12 @@ Add ``~`` (tilde) as punctuation:
 
 - New paragraph: :p:`fls_2NsO0ukGQ8Zx`
 
+Add ``raw`` as a weak keyword:
+
+- Changed syntax: :s:`WeakKeyword`
+
+- New paragraph: :p:`fls_lJbhMZvQcuQh`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
