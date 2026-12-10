@@ -74,6 +74,15 @@ Add ``raw`` as a weak keyword:
 
 - New paragraph: :p:`fls_lJbhMZvQcuQh`
 
+Fix the broken links to the declaration of ``PrintOnDrop``:
+
+- New paragraph: :p:`fls_c9CzyanZBswd`
+
+- Changed paragraphs:
+
+  - :p:`fls_29y59x8bmw75`
+  - :p:`fls_oe8l81y0wnao`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
