@@ -60,6 +60,15 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Fix the broken links to the declaration of ``PrintOnDrop``:
+
+- New paragraph: :p:`fls_c9CzyanZBswd`
+
+- Changed paragraphs:
+
+  - :p:`fls_29y59x8bmw75`
+  - :p:`fls_oe8l81y0wnao`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
