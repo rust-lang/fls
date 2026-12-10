@@ -4151,17 +4151,16 @@ negative whole numbers, zero, and positive whole numbers.
 simple byte string literal
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`simple byte string literal` is a :t:`byte string literal` that consists
-of multiple :s:`[AsciiCharacter]s`.
+A :dt:`simple byte string literal` is a :t:`byte string literal` that denotes a
+fixed sequence of bytes.
 
 See :s:`SimpleByteStringLiteral`.
 
 simple c string literal
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`simple c string literal` is any :t:`Unicode` character except characters
-0x0D (carriage return), 0x22 (quotation mark), 0x5C (reverse solidus) and 0x00
-(null byte).
+A :dt:`simple c string literal` is a :t:`c string literal` where the characters
+are :t:`Unicode` characters.
 
 See :s:`SimpleCStringLiteral`.
 
