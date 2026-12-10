@@ -60,6 +60,25 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Fix escapes in byte string and c string literals:
+
+- Changed syntax: :s:`ByteEscape`, :s:`SimpleCStringContent`
+
+- New syntax: :s:`SimpleCStringCharacter`
+
+- Changed paragraphs:
+
+  - :p:`fls_moe3zfx39ox2`
+  - :p:`fls_vffxb6arj9jf`
+  - :p:`fls_fnwQHo7twAom`
+  - :p:`fls_Ae7LM4Wg0NA7`
+  - :p:`fls_9nJHsg9dCi66`
+
+- New paragraphs:
+
+  - :p:`fls_b8qgjzrfnCZO`
+  - :p:`fls_IoaqIHd9rZNd`
+
 Language changes in Rust 1.99.0
 -------------------------------
 

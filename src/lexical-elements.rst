@@ -581,7 +581,7 @@ Byte Literals
      | $$\n$$
      | $$\r$$
      | $$\\$$
-     | $$\x$$ OctalDigit HexadecimalDigit
+     | $$\x$$ HexadecimalDigit HexadecimalDigit
 
 :dp:`fls_3hpzf12h60u4`
 A :ds:`ByteCharacter` is any character in category :s:`AsciiCharacter`
@@ -603,6 +603,7 @@ The :t:`type` of a :t:`byte literal` is :c:`u8`.
    b'h'
    b'\n'
    b'\x1B'
+   b'\xFF'
 
 .. _fls_fqaffyrjob7v:
 
@@ -652,12 +653,12 @@ except characters 0x0D (carriage return), 0x22 (quotation mark), and 0x5C
 .. rubric:: Legality Rules
 
 :dp:`fls_moe3zfx39ox2`
-A :t:`simple byte string literal` is a :t:`byte string literal` that consists of multiple
-:s:`[AsciiCharacter]s`.
+A :t:`simple byte string literal` is a :t:`byte string literal` that denotes a
+fixed sequence of bytes.
 
 :dp:`fls_vffxb6arj9jf`
-The :t:`type` of a :t:`simple byte string literal` of size ``N`` is ``&'static [u8;
-N]``.
+The :t:`type` of a :t:`simple byte string literal` that denotes ``N`` bytes is
+``&'static [u8; N]``.
 
 .. rubric:: Examples
 
@@ -665,6 +666,7 @@ N]``.
 
    b""
    b"a\tb"
+   b"\xFF\x00"
    b"Multi\
    line"
 
@@ -741,13 +743,13 @@ Simple C String Literals
        $$c"$$ SimpleCStringContent* $$"$$
 
    SimpleCStringContent ::=
-       AsciiEscape
-     | SimpleStringCharacter
+       ByteEscape
+     | SimpleCStringCharacter
      | StringContinuation
      | UnicodeEscape
 
 :dp:`fls_fnwQHo7twAom`
-A :t:`simple c string literal` is any :t:`Unicode` character except characters
+A :ds:`SimpleCStringCharacter` is any :t:`Unicode` character except characters
 0x0D (carriage return), 0x22 (quotation mark), 0x5C (reverse solidus) and 0x00
 (null byte).
 
@@ -757,8 +759,12 @@ A :t:`simple c string literal` is any :t:`Unicode` character except characters
 A :t:`simple c string literal` is a :t:`c string literal` where the characters are
 :t:`Unicode` characters.
 
+:dp:`fls_b8qgjzrfnCZO`
+A :s:`ByteEscape` or a :s:`UnicodeEscape` in a :t:`simple c string literal`
+shall not denote the value 0x00 (null byte).
+
 :dp:`fls_Ae7LM4Wg0NA7`
-The :t:`type` of a :t:`simple string literal` is :std:`&'static
+The :t:`type` of a :t:`simple c string literal` is :std:`&'static
 [core::ffi::CStr]`.
 
 .. rubric:: Examples
@@ -769,6 +775,7 @@ The :t:`type` of a :t:`simple string literal` is :std:`&'static
    c"cat"
    c"\tcol\nrow"
    c"bell\x07"
+   c"\xFF"
    c"\u{B80a}"
    c"\
    multi\
@@ -800,8 +807,11 @@ Raw C String Literals
 A :t:`raw c string literal` is a :t:`simple c string literal` that does not
 recognize :t:`[escaped character]s`.
 
+:dp:`fls_IoaqIHd9rZNd`
+Character 0x00 (null byte) shall not appear in a :t:`raw c string literal`.
+
 :dp:`fls_9nJHsg9dCi66`
-The :t:`type` of a :t:`simple string literal` is :std:`&'static
+The :t:`type` of a :t:`raw c string literal` is :std:`&'static
 [core::ffi::CStr]`.
 
 .. rubric:: Examples
