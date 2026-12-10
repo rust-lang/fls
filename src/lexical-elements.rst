@@ -1187,7 +1187,9 @@ A :ds:`SimpleStringCharacter` is any :t:`Unicode` character except characters
 
 :dp:`fls_wawtu6j3fiqn`
 :ds:`StringContinuation` is the character sequence 0x5C 0x0A (reverse solidus,
-new line).
+new line), followed by all characters 0x09 (horizontal tabulation), 0x0A (new
+line), 0x0D (carriage return), and 0x20 (space) that precede the next other
+character.
 
 .. rubric:: Legality Rules
 

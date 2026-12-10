@@ -60,6 +60,10 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Specify the whitespace that a string continuation consumes:
+
+- Changed paragraph: :p:`fls_wawtu6j3fiqn`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
