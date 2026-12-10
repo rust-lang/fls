@@ -87,6 +87,10 @@ Specify the whitespace that a string continuation consumes:
 
 - Changed paragraph: :p:`fls_wawtu6j3fiqn`
 
+Allow underscores in Unicode escapes:
+
+- Changed paragraph: :p:`fls_5v9gx22g5wPm`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
