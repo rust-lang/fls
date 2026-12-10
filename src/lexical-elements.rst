@@ -1118,7 +1118,8 @@ return), 0x27 (apostrophe), and 0x5c (reverse solidus).
 
 :dp:`fls_5v9gx22g5wPm`
 A :ds:`UnicodeEscape` starts with a ``\u{`` literal, followed by 1 to 6
-instances of a :s:`HexadecimalDigit`, inclusive, followed by a ``}`` character.
+instances of a :s:`HexadecimalDigit`, inclusive, each of which may be followed
+by any number of characters 0x5F (low line), followed by a ``}`` character.
 It can represent any :t:`Unicode` codepoint between U+00000 and U+10FFFF,
 inclusive, except :t:`Unicode` surrogate codepoints, which exist between
 the range of U+D800 and U+DFFF, inclusive.
@@ -1140,6 +1141,7 @@ The :t:`type` of a :t:`character literal` is :c:`char`.
    '\t'
    '\x1b'
    '\u{1F30}'
+   '\u{1_F30}'
 
 .. _fls_boyhlu5srp6u:
 

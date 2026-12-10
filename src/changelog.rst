@@ -60,6 +60,10 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Allow underscores in Unicode escapes:
+
+- Changed paragraph: :p:`fls_5v9gx22g5wPm`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
