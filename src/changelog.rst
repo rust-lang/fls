@@ -60,6 +60,12 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Add ``raw`` as a weak keyword:
+
+- Changed syntax: :s:`WeakKeyword`
+
+- New paragraph: :p:`fls_lJbhMZvQcuQh`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
