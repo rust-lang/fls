@@ -83,6 +83,10 @@ Fix the broken links to the declaration of ``PrintOnDrop``:
   - :p:`fls_29y59x8bmw75`
   - :p:`fls_oe8l81y0wnao`
 
+Specify the whitespace that a string continuation consumes:
+
+- Changed paragraph: :p:`fls_wawtu6j3fiqn`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
