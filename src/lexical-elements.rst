@@ -1362,7 +1362,7 @@ doc]s`, :t:`[inner line doc]s`, :t:`[outer block doc]s`, and :t:`[outer line
 doc]s`.
 
 :dp:`fls_6fxcs17n4kw`
-Character 0x0D (carriage return) shall not appear in a :t:`comment`.
+Character 0x0D (carriage return) shall not appear in a :t:`doc comment`.
 
 :dp:`fls_uze7l7cxonk1`
 :t:`[Block comment]s`, :t:`[inner block doc]s`, and :t:`[outer block doc]s`
