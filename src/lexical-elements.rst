@@ -1541,10 +1541,10 @@ Weak Keywords
 
    WeakKeyword ::=
        $$macro_rules$$
+     | $$raw$$
      | $$'static$$
      | $$union$$
      | $$safe$$
-     | $$raw$$
 
 .. rubric:: Legality Rules
 
@@ -1556,6 +1556,10 @@ context.
 Word ``macro_rules`` acts as a :t:`keyword` only when used in the context of a
 :s:`MacroRulesDefinition`.
 
+:dp:`fls_lJbhMZvQcuQh`
+Word ``raw`` acts as a :t:`keyword` only when used in the context of a
+:s:`RawBorrowExpression`.
+
 :dp:`fls_c354oryv513p`
 Word ``'static`` acts as a :t:`keyword` only when used in the context of a
 :s:`LifetimeIndication`.
@@ -1566,8 +1570,4 @@ Word ``union`` acts as a :t:`keyword` only when used in the context of a
 
 :dp:`fls_g0JEluWqBpNc`
 Word ``safe`` acts as a :t:`keyword` only when used as a qualifier of :s:`FunctionDeclaration` or :s:`StaticDeclaration` in the context of a :s:`ExternalBlock`.
-
-:dp:`fls_lJbhMZvQcuQh`
-Word ``raw`` acts as a :t:`keyword` only when used in the context of a
-:s:`RawBorrowExpression`.
 
