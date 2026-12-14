@@ -143,6 +143,7 @@ Lexical Elements, Separators, and Punctuation
      | $$#$$
      | $$$$$
      | $$?$$
+     | $$~$$
 
    Delimiter ::=
        $${$$
@@ -202,6 +203,7 @@ A :dt:`simple punctuator` is one of the following special characters:
    $$#$$
    $$$$$
    $$?$$
+   $$~$$
    $${$$
    $$}$$
    $$[$$
@@ -404,6 +406,9 @@ The following names are used when referring to :t:`[punctuator]s`:
    * - :dp:`fls_8ywv8gftsfr1`
      - ``?``
      - Question mark
+   * - :dp:`fls_2NsO0ukGQ8Zx`
+     - ``~``
+     - Tilde
    * - :dp:`fls_hsn6zc29ifyx`
      - ``{``
      - Left curly brace

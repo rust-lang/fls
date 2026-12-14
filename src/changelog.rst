@@ -60,6 +60,14 @@ Specify supported CPU architectures:
   - :p:`fls_2n9el98anp8c`
   - :p:`fls_pnoh31rvu9a6`
 
+Add ``~`` (tilde) as punctuation:
+
+- Changed syntax: :s:`Punctuation`
+
+- Changed paragraph: :p:`fls_8fv63w6f4udl`
+
+- New paragraph: :p:`fls_2NsO0ukGQ8Zx`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
