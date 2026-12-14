@@ -624,9 +624,7 @@ Macro Expansion
 :t:`Macro expansion` of :t:`[declarative macro]s` proceeds as follows:
 
 #. :dp:`fls_40xq8Ri1OMZZ`
-   The :s:`TokenTree` of the :t:`macro invocation` has all :t:`[doc comment]s`
-   contained within replaced by their equivalent :t:`attribute` :c:`doc`
-   representation.
+   The :s:`TokenTree` of the :t:`macro invocation` has all :t:`[doc comment]s` contained within replaced by their equivalent :t:`attribute` :c:`doc` representation.
 
 #. :dp:`fls_76prdp6k1fga`
    The :s:`TokenTree` of the :t:`macro invocation` is matched against the
@@ -674,9 +672,7 @@ Macro Expansion
 :t:`Macro expansion` of :t:`[function-like macro]s` proceeds as follows:
 
 #. :dp:`fls_nNrs4EC3ff5T`
-   The :s:`TokenTree` of the :t:`macro invocation` has all :t:`[doc comment]s`
-   contained within replaced by their equivalent :t:`attribute` :c:`doc`
-   representation.
+   The :s:`TokenTree` of the :t:`macro invocation` has all :t:`[doc comment]s` contained within replaced by their equivalent :t:`attribute` :c:`doc` representation.
 
 #. :dp:`fls_srtqkdceaz5t`
    The :s:`TokenTree` of the :t:`macro invocation` is transformed into a
@@ -723,9 +719,7 @@ Macro Expansion
 :t:`Macro expansion` of :t:`[derive macro]s` proceeds as follows:
 
 #. :dp:`fls_vqIZaEl4EKu5`
-   The :t:`item` subject to the :t:`derive macro` has all :t:`[doc comment]s`
-   contained within replaced by their equivalent :t:`attribute` :c:`doc`
-   representation.
+   The :t:`item` subject to the :t:`derive macro` has all :t:`[doc comment]s` contained within replaced by their equivalent :t:`attribute` :c:`doc` representation.
 
 #. :dp:`fls_grtiwf7q8jah`
    The :t:`item` subject to the :t:`derive macro` is transformed into a
@@ -758,9 +752,7 @@ Macro Expansion
    of the :t:`macro implementation function`.
 
 #. :dp:`fls_AJmPrhHfZo6J`
-   The :t:`item` subject to the :t:`attribute macro` has all
-   :t:`[doc comment]s` contained within replaced by their equivalent
-   :t:`attribute` :c:`doc` representation.
+   The :t:`item` subject to the :t:`attribute macro` has all :t:`[doc comment]s` contained within replaced by their equivalent :t:`attribute` :c:`doc` representation.
 
 #. :dp:`fls_mpgh22bi8caz`
    The :t:`item` subject to the :t:`attribute macro` is transformed into a
