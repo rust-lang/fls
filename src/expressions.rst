@@ -1312,16 +1312,7 @@ The :t:`evaluation` of a :t:`negation expression` with a
    The :t:`operand` is evaluated.
 
 #. :dp:`fls_CutpaCFCGHQs`
-   If the type of the :t:`operand` is an :t:`integer type`, then the
-   :t:`negation expression` evaluates to the :t:`value` of the :t:`operand`,
-   with its sign inverted. If the result of the :t:`negation expression` does
-   not fit within the range of the :t:`operand` type, then
-   :t:`arithmetic overflow` occurs. If the :t:`operand` is a
-   :t:`literal expression`, or a :t:`parenthesized expression` whose
-   :t:`operand` is a :t:`literal expression`, possibly through several levels
-   of :t:`[parenthesized expression]s`, then no :t:`arithmetic overflow` occurs
-   when the result fits within the range of the :t:`operand` type. For example,
-   both ``-128_i8`` and ``-(128_i8)`` evaluate to -128.
+   If the type of the :t:`operand` is an :t:`integer type`, then the :t:`negation expression` evaluates to the :t:`value` of the :t:`operand`, with its sign inverted. If the result of the :t:`negation expression` does not fit within the range of the :t:`operand` type, then :t:`arithmetic overflow` occurs. If the :t:`operand` is a :t:`literal expression`, or a :t:`parenthesized expression` whose :t:`operand` is a :t:`literal expression`, possibly through several levels of :t:`[parenthesized expression]s`, then no :t:`arithmetic overflow` occurs when the result fits within the range of the :t:`operand` type. For example, both ``-128_i8`` and ``-(128_i8)`` evaluate to -128.
 
 #. :dp:`fls_B2eKGWaJhFKD`
    If the type of the :t:`operand` is a :t:`floating-point type`, then the
