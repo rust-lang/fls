@@ -1557,8 +1557,7 @@ Word ``macro_rules`` acts as a :t:`keyword` only when used in the context of a
 :s:`MacroRulesDefinition`.
 
 :dp:`fls_lJbhMZvQcuQh`
-Word ``raw`` acts as a :t:`keyword` only when used in the context of a
-:s:`RawBorrowExpression`.
+Word ``raw`` acts as a :t:`keyword` only when used in the context of a :s:`RawBorrowExpression`.
 
 :dp:`fls_c354oryv513p`
 Word ``'static`` acts as a :t:`keyword` only when used in the context of a
