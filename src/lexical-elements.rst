@@ -658,12 +658,10 @@ except characters 0x0D (carriage return), 0x22 (quotation mark), and 0x5C
 .. rubric:: Legality Rules
 
 :dp:`fls_moe3zfx39ox2`
-A :t:`simple byte string literal` is a :t:`byte string literal` that denotes a
-fixed sequence of bytes.
+A :t:`simple byte string literal` is a :t:`byte string literal` that denotes a fixed sequence of bytes.
 
 :dp:`fls_vffxb6arj9jf`
-The :t:`type` of a :t:`simple byte string literal` that denotes ``N`` bytes is
-``&'static [u8; N]``.
+The :t:`type` of a :t:`simple byte string literal` that denotes ``N`` bytes is ``&'static [u8; N]``.
 
 .. rubric:: Examples
 
@@ -754,9 +752,7 @@ Simple C String Literals
      | UnicodeEscape
 
 :dp:`fls_fnwQHo7twAom`
-A :ds:`SimpleCStringCharacter` is any :t:`Unicode` character except characters
-0x0D (carriage return), 0x22 (quotation mark), 0x5C (reverse solidus) and 0x00
-(null byte).
+A :ds:`SimpleCStringCharacter` is any :t:`Unicode` character except characters 0x00 (null byte), 0x0D (carriage return), 0x22 (quotation mark), and 0x5C (reverse solidus).
 
 .. rubric:: Legality Rules
 
@@ -765,12 +761,10 @@ A :t:`simple c string literal` is a :t:`c string literal` where the characters a
 :t:`Unicode` characters.
 
 :dp:`fls_b8qgjzrfnCZO`
-A :s:`ByteEscape` or a :s:`UnicodeEscape` in a :t:`simple c string literal`
-shall not denote the value 0x00 (null byte).
+A :s:`ByteEscape` or a :s:`UnicodeEscape` in a :t:`simple c string literal` shall not denote the character 0x00 (null byte).
 
 :dp:`fls_Ae7LM4Wg0NA7`
-The :t:`type` of a :t:`simple c string literal` is :std:`&'static
-[core::ffi::CStr]`.
+The :t:`type` of a :t:`simple c string literal` is :std:`&'static [core::ffi::CStr]`.
 
 .. rubric:: Examples
 
@@ -816,8 +810,7 @@ recognize :t:`[escaped character]s`.
 Character 0x00 (null byte) shall not appear in a :t:`raw c string literal`.
 
 :dp:`fls_9nJHsg9dCi66`
-The :t:`type` of a :t:`raw c string literal` is :std:`&'static
-[core::ffi::CStr]`.
+The :t:`type` of a :t:`raw c string literal` is :std:`&'static [core::ffi::CStr]`.
 
 .. rubric:: Examples
 
