@@ -1541,6 +1541,7 @@ Weak Keywords
 
    WeakKeyword ::=
        $$macro_rules$$
+     | $$raw$$
      | $$'static$$
      | $$union$$
      | $$safe$$
@@ -1554,6 +1555,9 @@ context.
 :dp:`fls_bl55g03jmayf`
 Word ``macro_rules`` acts as a :t:`keyword` only when used in the context of a
 :s:`MacroRulesDefinition`.
+
+:dp:`fls_lJbhMZvQcuQh`
+Word ``raw`` acts as a :t:`keyword` only when used in the context of a :s:`RawBorrowExpression`.
 
 :dp:`fls_c354oryv513p`
 Word ``'static`` acts as a :t:`keyword` only when used in the context of a
