@@ -1346,6 +1346,14 @@ Logical negation.
 
    !false
 
+:dp:`fls_BYJ1SxAkSvmc`
+Sign negation of a literal at the lower bound of its type, which does not overflow.
+
+.. code-block:: rust
+
+   -128_i8;
+   -(128_i8);
+
 .. _fls_1k9mkv7rbezi:
 
 Arithmetic Expressions
