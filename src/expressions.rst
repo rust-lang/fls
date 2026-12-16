@@ -1347,7 +1347,7 @@ Logical negation.
    !false
 
 :dp:`fls_BYJ1SxAkSvmc`
-Sign negation of a literal at the lower bound of its type, which does not overflow.
+Sign negation of a literal expression where the result fits within the range of the type does not overflow.
 
 .. code-block:: rust
 
