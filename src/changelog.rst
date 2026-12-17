@@ -99,6 +99,8 @@ Allow underscores in Unicode escapes:
 
 Document that negating a literal does not overflow when the result fits:
 
+- New paragraph: :p:`fls_BYJ1SxAkSvmc`
+
 - Changed paragraph: :p:`fls_CutpaCFCGHQs`
 
 Language changes in Rust 1.99.0
