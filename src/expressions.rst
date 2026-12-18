@@ -1312,11 +1312,7 @@ The :t:`evaluation` of a :t:`negation expression` with a
    The :t:`operand` is evaluated.
 
 #. :dp:`fls_CutpaCFCGHQs`
-   If the type of the :t:`operand` is an :t:`integer type`, then the
-   :t:`negation expression` evaluates to the :t:`value` of the :t:`operand`,
-   with its sign inverted. If the result of the :t:`negation expression` does
-   not fit within the range of the :t:`operand` type, then
-   :t:`arithmetic overflow` occurs.
+   If the type of the :t:`operand` is an :t:`integer type`, then the :t:`negation expression` evaluates to the :t:`value` of the :t:`operand`, with its sign inverted. If the result of the :t:`negation expression` does not fit within the range of the :t:`operand` type, then :t:`arithmetic overflow` occurs. If the :t:`operand` is a :t:`literal expression`, possibly surrounded by one or more :t:`[parenthesized expression]s`, then no :t:`arithmetic overflow` occurs when the result fits within the range of the :t:`operand` type.
 
 #. :dp:`fls_B2eKGWaJhFKD`
    If the type of the :t:`operand` is a :t:`floating-point type`, then the
@@ -1349,6 +1345,14 @@ Logical negation.
 .. code-block:: rust
 
    !false
+
+:dp:`fls_BYJ1SxAkSvmc`
+Sign negation of a literal expression where the result fits within the range of the type does not overflow.
+
+.. code-block:: rust
+
+   -128_i8;
+   -(128_i8);
 
 .. _fls_1k9mkv7rbezi:
 
