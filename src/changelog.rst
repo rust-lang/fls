@@ -97,6 +97,10 @@ Allow underscores in Unicode escapes:
 
 - Changed paragraph: :p:`fls_5v9gx22g5wPm`
 
+Allow carriage returns in comments that are not doc comments:
+
+- Changed paragraph: :p:`fls_6fxcs17n4kw`
+
 Language changes in Rust 1.99.0
 -------------------------------
 
