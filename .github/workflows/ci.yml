@@ -23,6 +23,9 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@v6
 
+      - name: Run lint tests
+        run: uv run python -m unittest discover -s tests
+
       - name: Build documentation and check links
         run: ./make.py --check-links
 

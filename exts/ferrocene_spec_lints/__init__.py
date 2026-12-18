@@ -3,12 +3,13 @@
 
 import sphinx
 import typing
-from . import alphabetical_section_titles, require_paragraph_ids
+from . import alphabetical_section_titles, require_paragraph_ids, unique_paragraph_ids
 
 
 def run_lints(app, env):
     alphabetical_section_titles.check(app, raise_error)
     require_paragraph_ids.check(app, raise_error)
+    unique_paragraph_ids.check(app, raise_error)
 
 
 def raise_error(message, *, location=None):
