@@ -78,6 +78,9 @@ The following :t:`[ABI]s` are supported:
   ``extern "system-unwind"`` - The same as ``extern "system"`` with the
   addition that unwinding across FFI is permitted.
 
+* :dp:`fls_moY0EDQ8ol4P`
+  ``extern "custom"`` - An :t:`ABI` that is not known to the conforming tool.
+
 :dp:`fls_r2drzo3dixe4`
 A :t:`function` without an explicit :t:`ABI` has implicit :t:`Rust ABI`, unless
 it appears within an :t:`external block`.
@@ -216,6 +219,9 @@ An :t:`external block function` is a :t:`function` declared within an :t:`extern
 
 :dp:`fls_qwchgvvnp0qe`
 An :t:`external block function` shall not be subject to :t:`[function qualifier]s` ``async``, ``const``, and ``extern``.
+
+:dp:`fls_gien9q5mix1l`
+An :t:`external custom function` shall not be subject to :t:`[function qualifier]s` ``safe``, ``async``, ``const``, and ``extern``.
 
 :dp:`fls_w00qi1gx204e`
 An :t:`external block function` inherits the :t:`ABI` of its enclosing :t:`external block`.
