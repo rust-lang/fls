@@ -284,7 +284,7 @@ External Custom Functions
 -------------------------
 
 :dp:`fls_rbOwmkfYpFx0`
-An :dt:`external custom function` is an :t:`external function` with an :t:`ABI` that is not known by the conforming tool.
+An :dt:`external custom function` is an :t:`external function` with :t:`ABI` ``extern "custom"``.
 
 :dp:`fls_1aymyEbzrj0t`
 An :t:`external custom function` can only be called via :t:`inline assembly`.
