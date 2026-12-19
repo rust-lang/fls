@@ -59,15 +59,10 @@ version |spec_version|, on 32-bit and 64-bit variants of the following CPU archi
   x86
 
 :dp:`fls_a9rZiZDGXEna`
-It documents the current understanding for the purposes of
-tool validation. As such, given any doubt, it prefers documenting behavior
-of :t:`rustc` over claiming correctness as a specification.
+It documents the current understanding for the purposes of tool validation. As such, given any doubt, it prefers documenting behavior of :t:`rustc` over claiming correctness as a specification.
 
 :dp:`fls_dv1qish8svc`
-This document is made available for contribution and review,
-and can be a place of shared understanding. It
-is not intended as a discussion ground for language evolution. It is also not
-intended as a document enabling conformance between tools.
+This document is made available for contribution and review, and can be a place of shared understanding. It is not intended as a discussion ground for language evolution. It is also not intended as a document enabling conformance between tools.
 
 .. _fls_10yukmkhl0ng:
 
