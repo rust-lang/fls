@@ -290,7 +290,7 @@ An :dt:`external custom function` is an :t:`external function` with :t:`ABI` ``e
 An :t:`external custom function` can only be called via :t:`inline assembly`.
 
 :dp:`fls_pSTJm8QhaYDB`
-An :t:`external custom function` must be a :t:`naked function`.
+An :t:`external custom function` that has a :t:`function body` shall be a :t:`naked function`.
 
 :dp:`fls_US3VNR9VTsJB`
 An :t:`external custom function` is subject to :t:`keyword` `unsafe`, shall not specify :t:`[function parameter]s`, and shall return a :t:`unit type`, either implicitly or specified.
