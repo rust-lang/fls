@@ -33,8 +33,7 @@ Language changes in Rust 1.100.0
     - :p:`fls_moY0EDQ8ol4P`
     - :p:`fls_7YhbREaqCrSL`
     - :p:`fls_AofkrceimFIA`
-
-  - Changed paragraph: :p:`fls_qwchgvvnp0qe`
+    - :p:`fls_gien9q5mix1l`
 
   - New section: :ref:`fls_ggxAixZc7NB4`
 
