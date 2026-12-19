@@ -79,7 +79,7 @@ The following :t:`[ABI]s` are supported:
   addition that unwinding across FFI is permitted.
 
 * :dp:`fls_moY0EDQ8ol4P`
-  ``extern "custom"`` - An :t:`ABI` that is not known to the compiler.
+  ``extern "custom"`` - An :t:`ABI` that is not known to the conforming tool.
 
 :dp:`fls_r2drzo3dixe4`
 A :t:`function` without an explicit :t:`ABI` has implicit :t:`Rust ABI`, unless
