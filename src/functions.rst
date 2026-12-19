@@ -280,8 +280,8 @@ An :t:`external function` can only be a :t:`variadic function` if it is a :t:`C-
 
 .. _fls_ggxAixZc7NB4:
 
-External custom Function
-------------------------
+External Custom Functions
+-------------------------
 
 :dp:`fls_rbOwmkfYpFx0`
 An :dt:`external custom function` is an :t:`external function` with an :t:`ABI` that is not known by the conforming tool.
