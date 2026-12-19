@@ -293,4 +293,4 @@ An :t:`external custom function` can only be called via :t:`inline assembly`.
 An :t:`external custom function` that has a :t:`function body` shall be a :t:`naked function`.
 
 :dp:`fls_US3VNR9VTsJB`
-An :t:`external custom function` is subject to :t:`keyword` ``unsafe``, shall not specify :t:`[function parameter]s`, and shall return a :t:`unit type`, either implicitly or specified.
+An :t:`external custom function` is subject to :t:`keyword` ``unsafe``, shall not specify :t:`[function parameter]s`, and shall either lack a :t:`return type` or have the :t:`return type` explicitly stated as the :t:`unit type`.
