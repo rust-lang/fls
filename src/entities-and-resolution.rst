@@ -948,13 +948,7 @@ The :dt:`core prelude` is a :t:`prelude` that brings :t:`in scope` of every
 :std:`core::prelude::rust_2021` :t:`module`.
 
 :dp:`fls_atvnwly4w8g2`
-An :dt:`external prelude` is a :t:`prelude` that brings :t:`in scope` of the
-:t:`crate root module` the :t:`entities <entity>` of the :t:`[crate]s` imported
-using external :t:`[crate import]s` or supplied by a tool. If the external
-:t:`crate import` uses a :t:`renaming`, then the :t:`identifier` of the
-:t:`renaming` is instead added to the :t:`external prelude`. The core
-:t:`crate` is always added to the :t:`external prelude` unless the :t:`crate
-root` is subject to :t:`attribute` ``no_core``.
+An :dt:`external prelude` is a :t:`prelude` that brings :t:`in scope` of the :t:`crate root module` the :t:`entities <entity>` of the :t:`[crate]s` imported using external :t:`[crate import]s` or supplied by a tool. If the external :t:`crate import` uses a :t:`renaming`, then the :t:`identifier` of the :t:`renaming` is instead added to the :t:`external prelude`. The core :t:`crate` is always added to the :t:`external prelude` unless the :t:`crate root` is subject to :t:`attribute` ``no_core``.
 
 :dp:`fls_pbc7ktlu0pl`
 The :dt:`language prelude` is a :t:`prelude` that brings :t:`in scope` of every
@@ -1025,31 +1019,22 @@ A :dt:`common path prefix` is the leading :t:`simple path` of a :t:`glob import`
 or a :t:`nesting import`.
 
 :dp:`fls_WAA4WmohGu6T`
-An :dt:`import path prefix` is the fully constructed :t:`path` prefix of a
-:t:`use import`. An :t:`import path prefix` for a given
-:t:`simple import` or :t:`glob import` is constructed as follows:
+An :dt:`import path prefix` is the fully constructed :t:`path` prefix of a :t:`use import`. An :t:`import path prefix` for a given :t:`simple import` or :t:`glob import` is constructed as follows:
 
 #. :dp:`fls_IPYvldMqduf4`
    Start the :t:`import path prefix` as follows:
 
    * :dp:`fls_MOXId37fcNPY`
-     If the :t:`use import` is a :t:`simple import` then start with the
-     :t:`[path segment]s` of the :t:`simple import`'s :t:`simple path`
-     :t:`path prefix`.
+     If the :t:`use import` is a :t:`simple import` then start with the :t:`[path segment]s` of the :t:`simple import`'s :t:`simple path` :t:`path prefix`.
 
    * :dp:`fls_2UyFcB6Our1v`
-     If the :t:`use import` is a :t:`glob import` then start with the
-     :t:`[path segment]s` of the :t:`glob import`'s :t:`common path prefix`.
+     If the :t:`use import` is a :t:`glob import` then start with the :t:`[path segment]s` of the :t:`glob import`'s :t:`common path prefix`.
 
    * :dp:`fls_irdKqoYzBM0M`
-     If the :t:`use import` is a :t:`nesting import` then start with the
-     :t:`[path segment]s` of the :t:`nesting import`'s :t:`common path prefix`.
+     If the :t:`use import` is a :t:`nesting import` then start with the :t:`[path segment]s` of the :t:`nesting import`'s :t:`common path prefix`.
 
 #. :dp:`fls_gAWsqibl4GLq`
-   Then if the current :t:`use import` is the child of a :t:`nesting import`,
-   prepend the :t:`nesting import`'s :t:`common path prefix` to the
-   :t:`import path prefix`. Repeat this step with the :t:`nesting import` as
-   the current :t:`use import`.
+   Then if the current :t:`use import` is the child of a :t:`nesting import`, prepend the :t:`nesting import`'s :t:`common path prefix` to the :t:`import path prefix`. Repeat this step with the :t:`nesting import` as the current :t:`use import`.
 
 :dp:`fls_2bkcn83smy2y`
 A :dt:`simple import` is a :t:`use import` that brings into :t:`scope` an :t:`entity` selected by its :t:`simple import path`, or by its :t:`import path prefix` when its :t:`simple path` ends in :t:`keyword` ``self``.
@@ -1075,9 +1060,7 @@ A :t:`glob import` brings :t:`[name]s` into :t:`scope` as follows:
   :t:`[name]s` of all of the :t:`enum`'s :t:`[enum variant]s` into :t:`scope`.
 
 :dp:`fls_90hQvSh7Bfyg`
-A :dt:`simple import path` is the :t:`path` constructed by appending the last
-:t:`path segment` of the :t:`path` of the :t:`simple import` to the
-:t:`import path prefix`.
+A :dt:`simple import path` is the :t:`path` constructed by appending the last :t:`path segment` of the :t:`path` of the :t:`simple import` to the :t:`import path prefix`.
 
 :dp:`fls_wRmvtgQkFA6w`
 A :t:`simple import` brings :t:`[name]s` into :t:`scope` as follows:
@@ -1102,12 +1085,10 @@ An :t:`entity` imported by a :t:`simple import` subject to a
 An :t:`entity` imported by a :t:`simple import` subject to a :t:`renaming` with character underscore ``_`` is added into :t:`scope` without a :t:`name`.
 
 :dp:`fls_ldr7tsuqw34s`
-A :t:`nesting import` is a :t:`use import` that provides a common
-:t:`common path prefix` for its nested :t:`[use import]s`.
+A :t:`nesting import` is a :t:`use import` that provides a common :t:`common path prefix` for its nested :t:`[use import]s`.
 
 :dp:`fls_iNUBX5fJAI1N`
-A :t:`glob import` outside of a :t:`nesting import` without a :t:`common path
-prefix` is rejected, but may still be consumed by :t:`[macro]s`.
+A :t:`glob import` outside of a :t:`nesting import` without a :t:`common path prefix` is rejected, but may still be consumed by :t:`[macro]s`.
 
 :dp:`fls_wB3fVglLOqbZ`
 It is a static error if two :t:`[glob import]s` import the same :t:`name` in the
@@ -1170,10 +1151,7 @@ Shadowing
 .. rubric:: Legality Rules
 
 :dp:`fls_ob0riinmitkl`
-:t:`Shadowing` is a property of :t:`[name]s`. A :t:`name` is said to be
-:t:`shadowed` when another :t:`name` with the same characters is introduced
-in the same :t:`scope` within the same :t:`namespace`, effectively hiding it.
-A :t:`name` cannot be referred to by any means once it is :t:`shadowed`.
+:t:`Shadowing` is a property of :t:`[name]s`. A :t:`name` is said to be :t:`shadowed` when another :t:`name` with the same characters is introduced in the same :t:`scope` within the same :t:`namespace`, effectively hiding it. A :t:`name` cannot be referred to by any means once it is :t:`shadowed`.
 
 :dp:`fls_fslg89a70e3n`
 No :t:`name` shall be :t:`shadowed` except for
@@ -1615,8 +1593,7 @@ The resolution of the rightmost :t:`path segment` is determined based on the
 :t:`candidate selected entity` is restricted by the :t:`namespace context`.
 
 :dp:`fls_bATFGtxjKq0B`
-It is a static error if the leftmost :t:`path segment` is an :t:`identifier`
-introduced by the :t:`external prelude` that is also :t:`shadowed <shadowing>`.
+It is a static error if the leftmost :t:`path segment` is an :t:`identifier` introduced by the :t:`external prelude` that is also :t:`shadowed <shadowing>`.
 
 .. _fls_bbso3c45kr9z:
 
