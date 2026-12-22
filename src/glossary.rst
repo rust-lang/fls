@@ -1216,8 +1216,7 @@ program flow to diverge from the normal :t:`evaluation` order.
 diverging type variable
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`diverging type variable` is a :t:`type variable` that can refer to any
-:t:`type` and originates from a :t:`diverging expression`.
+A :dt:`diverging type variable` is a :t:`type variable` that can refer to any :t:`type` and is eligible for :t:`never type fallback` as the target of a :t:`type coercion` or :t:`never type adjustment` from the :t:`never type`.
 
 division assignment
 ^^^^^^^^^^^^^^^^^^^
@@ -1861,8 +1860,7 @@ A :dt:`global path` is a :t:`path` that starts with :t:`namespace qualifier`
 global type variable
 ^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`global type variable` is a :t:`type variable` that can refer to any
-:t:`type`.
+A :dt:`global type variable` is a :t:`type variable` that can refer to any :t:`type` and is not eligible for :t:`never type fallback`.
 
 greater-than expression
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -3096,6 +3094,16 @@ never type
 The :dt:`never type` is a :t:`type` that represents the result of a computation that never completes, also referred to as a :t:`diverging <diverging expression>` computation.
 
 See :s:`NeverType`.
+
+never type adjustment
+^^^^^^^^^^^^^^^^^^^^^
+
+:dt:`Never type adjustment` is an implicit operation during :t:`type inference` that adjusts an :t:`expression` of the :t:`never type` to an :t:`expected type` in specified contexts that do not permit general :t:`[type coercion]s`.
+
+never type fallback
+^^^^^^^^^^^^^^^^^^^
+
+:dt:`Never type fallback` is the :t:`type inference` fallback that unifies an unresolved :t:`diverging type variable` with the :t:`never type`.
 
 non-reference pattern
 ^^^^^^^^^^^^^^^^^^^^^
@@ -4582,11 +4590,7 @@ A :dt:`trait type` is either an :t:`impl trait type` or a
 transparent representation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-:dt:`Transparent representation` is a :t:`type representation` that applies
-only to an :t:`enum type` with a single :t:`enum variant` or a :t:`struct type`
-where the :t:`struct type` or :t:`enum variant` has a single :t:`field` of
-non-zero :t:`size` and any number of :t:`[field]s` of :t:`size` zero and
-:t:`alignment` one.
+:dt:`Transparent representation` is a :t:`type representation` that applies only to an :t:`enum type` with a single :t:`enum variant` or a :t:`struct type` where the :t:`struct type` or :t:`enum variant` has any number of :t:`[field]s` whose :t:`[type]s` are determined at definition time to be :t:`[fixed sized type]s` of :t:`size` zero and :t:`alignment` one on all targets (permitting concrete :t:`[zero-sized type]s` of :t:`alignment` one, fixed-length zero-sized :t:`[array type]s` of :t:`alignment` one, :std:`core::marker::PhantomData` and non-:t:`C representation` wrappers around it, and :t:`[associated type]s` normalized at definition time to such :t:`[type]s`, while excluding :t:`[type]s` containing unnormalized :t:`[generic parameter]s` whose :t:`layout` cannot be determined at definition time, :t:`[array type]s` with unevaluated :t:`[constant parameter]s` in their lengths, :t:`[type]s` structurally containing a :t:`C representation` :t:`type` regardless of its :t:`size` other than as a :t:`type argument` to :std:`core::marker::PhantomData`, and :t:`[type]s` structurally containing a :t:`type` defined in another :t:`crate` that has a non-public :t:`field` or whose definition or an :t:`enum variant` thereof is subject to :t:`attribute` :c:`non_exhaustive`, other than as a :t:`type argument` to :std:`core::marker::PhantomData` or through standard library :t:`transparent representation` wrappers such as :std:`core::mem::ManuallyDrop`, :std:`core::mem::MaybeUninit`, :std:`core::cell::UnsafeCell`, and :std:`core::cell::Cell`, whose wrapped :t:`type` is checked instead), and at most one other :t:`field`.
 
 trivial predicate
 ^^^^^^^^^^^^^^^^^
