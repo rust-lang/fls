@@ -97,6 +97,48 @@ Allow underscores in Unicode escapes:
 
 - Changed paragraph: :p:`fls_5v9gx22g5wPm`
 
+Fix the construction, legality, and :t:`resolution` of :t:`[import path prefix]es` and :t:`[simple import path]s` (including :t:`[glob import]s`, leading :t:`[namespace qualifier]s`, :t:`[nesting import]s` without nested :t:`[use import]s`, :t:`renaming`, and trailing :t:`keyword` ``self``), and clarify :t:`external prelude` rules and :t:`shadowing`:
+
+- Changed glossary entry: :t:`nesting import`
+
+- Changed paragraphs:
+
+  - :p:`fls_atvnwly4w8g2`
+  - :p:`fls_WAA4WmohGu6T`
+  - :p:`fls_gAWsqibl4GLq`
+  - :p:`fls_IPYvldMqduf4`
+  - :p:`fls_2UyFcB6Our1v`
+  - :p:`fls_irdKqoYzBM0M`
+  - :p:`fls_MOXId37fcNPY`
+  - :p:`fls_JHU0ersYB6eL`
+  - :p:`fls_90hQvSh7Bfyg`
+  - :p:`fls_yY58pFpkig9o`
+  - :p:`fls_ldr7tsuqw34s`
+  - :p:`fls_iNUBX5fJAI1N`
+  - :p:`fls_RUiFQ17bmRLt`
+  - :p:`fls_sUhnfV62HJrb`
+  - :p:`fls_QGdeRTe0H1Uc`
+  - :p:`fls_aam34hsRmKU2`
+  - :p:`fls_ob0riinmitkl`
+  - :p:`fls_7vz5n3x6jo1s`
+
+- New paragraphs:
+
+  - :p:`fls_H1hL5ogQjruY`
+  - :p:`fls_ZTDNlERRToGG`
+  - :p:`fls_zth1OR1dU4q6`
+  - :p:`fls_um11qonx6ncy`
+  - :p:`fls_Z2B0tUmym1gV`
+  - :p:`fls_BMtRtjJ7gBKT`
+  - :p:`fls_UZHHtqJ0ekju`
+  - :p:`fls_b8q44tjwep3r`
+  - :p:`fls_wepu968zqqaw`
+
+- Removed paragraphs:
+
+  - :p:`fls_ar03D5rxjzy0`
+  - :p:`fls_bATFGtxjKq0B`
+
 Language changes in Rust 1.99.0
 -------------------------------
 

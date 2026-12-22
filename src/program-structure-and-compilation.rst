@@ -189,8 +189,7 @@ external :t:`crate` to a local :t:`name` and introduces the local :t:`name` into
 the enclosing :t:`scope`.
 
 :dp:`fls_7vz5n3x6jo1s`
-If a :t:`crate import` appears at the :t:`crate root module`, then the
-:t:`crate indication` is added to the :t:`external prelude`.
+If a :t:`crate import` is declared directly in the :t:`crate root module`, then it contributes to the :t:`external prelude` in accordance with :p:`fls_atvnwly4w8g2`.
 
 :dp:`fls_3bgpc8m8yk4p`
 A :t:`crate indication` shall resolve to an external :t:`crate`. The process of

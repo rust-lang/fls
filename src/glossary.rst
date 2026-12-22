@@ -3085,8 +3085,7 @@ See :s:`NegationExpression`.
 nesting import
 ^^^^^^^^^^^^^^
 
-A :dt:`nesting import` is a :t:`use import` that provides a common :t:`path`
-prefix for its nested :t:`[use import]s`.
+A :dt:`nesting import` is a :t:`use import` that groups zero or more nested :t:`[use import]s` and may provide a :t:`common path prefix` or a leading :t:`namespace qualifier` ``::`` for them.
 
 See :s:`NestingImport`.
 
