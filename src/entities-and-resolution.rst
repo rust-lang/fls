@@ -948,7 +948,7 @@ The :dt:`core prelude` is a :t:`prelude` that brings :t:`in scope` of every
 :std:`core::prelude::rust_2021` :t:`module`.
 
 :dp:`fls_atvnwly4w8g2`
-An :dt:`external prelude` is a :t:`prelude` that brings :t:`in scope` of the :t:`crate root module` the :t:`entities <entity>` of the :t:`[crate]s` imported using external :t:`[crate import]s` or supplied by a tool. If the external :t:`crate import` uses a :t:`renaming`, then the :t:`identifier` of the :t:`renaming` is instead added to the :t:`external prelude`. The core :t:`crate` is always added to the :t:`external prelude` unless the :t:`crate root` is subject to :t:`attribute` ``no_core``.
+An :dt:`external prelude` is a :t:`prelude` that brings :t:`in scope` of every :t:`module` the :t:`entities <entity>` of the :t:`[crate]s` imported by :t:`[crate import]s` declared directly in the :t:`crate root module` or supplied by a tool. The core :t:`crate` is added to the :t:`external prelude` unless the :t:`crate root module` is subject to :t:`attribute` ``no_core``, and the standard library :t:`crate` ``std`` is added to the :t:`external prelude` unless the :t:`crate root module` is subject to :t:`attribute` ``no_core`` or :t:`attribute` :c:`no_std`. If a :t:`crate import` declared directly in the :t:`crate root module` has a :t:`renaming` with an :t:`identifier`, then that :t:`identifier` is instead added to the :t:`external prelude`; if it has a :t:`renaming` with character underscore ``_``, then no :t:`name` is added to the :t:`external prelude`. When a :t:`crate import` declared directly in the :t:`crate root module` introduces a :t:`name` into the :t:`external prelude`, the :t:`entity` it introduces takes precedence over the core :t:`crate`, the standard library :t:`crate` ``std``, or any tool-supplied :t:`entity` with the same :t:`name` in the :t:`external prelude`, including during :t:`global path` :t:`resolution`; otherwise, a tool-supplied :t:`entity` with the same :t:`name` as the core :t:`crate` or the standard library :t:`crate` ``std`` takes precedence over that :t:`crate` in the :t:`external prelude`, including during :t:`global path` :t:`resolution`. A :t:`crate import` declared directly in the :t:`crate root module` that has a :t:`renaming` with an :t:`identifier` and results from :t:`macro expansion` shall not introduce a :t:`name` that is already present in the :t:`external prelude` as the core :t:`crate`, as the standard library :t:`crate` ``std``, or as a tool-supplied :t:`entity`, and two :t:`[crate import]s` declared directly in the :t:`crate root module` shall not introduce the same :t:`name`.
 
 :dp:`fls_pbc7ktlu0pl`
 The :dt:`language prelude` is a :t:`prelude` that brings :t:`in scope` of every
@@ -1019,22 +1019,37 @@ A :dt:`common path prefix` is the leading :t:`simple path` of a :t:`glob import`
 or a :t:`nesting import`.
 
 :dp:`fls_WAA4WmohGu6T`
-An :dt:`import path prefix` is the fully constructed :t:`path` prefix of a :t:`use import`. An :t:`import path prefix` for a given :t:`simple import` or :t:`glob import` is constructed as follows:
-
-#. :dp:`fls_IPYvldMqduf4`
-   Start the :t:`import path prefix` as follows:
-
-   * :dp:`fls_MOXId37fcNPY`
-     If the :t:`use import` is a :t:`simple import` then start with the :t:`[path segment]s` of the :t:`simple import`'s :t:`simple path` :t:`path prefix`.
-
-   * :dp:`fls_2UyFcB6Our1v`
-     If the :t:`use import` is a :t:`glob import` then start with the :t:`[path segment]s` of the :t:`glob import`'s :t:`common path prefix`.
-
-   * :dp:`fls_irdKqoYzBM0M`
-     If the :t:`use import` is a :t:`nesting import` then start with the :t:`[path segment]s` of the :t:`nesting import`'s :t:`common path prefix`.
+An :dt:`import path prefix` is a sequence of :t:`[namespace qualifier]s` and :t:`[path segment]s` associated with a :t:`use import` that is a :t:`glob import`, a :t:`nesting import` that contains no nested :t:`[use import]s`, or a :t:`simple import`. When the :t:`use import` and its enclosing :t:`[nesting import]s` obey :p:`fls_BMtRtjJ7gBKT`, an :t:`import path prefix` that contains a :t:`path segment` is a :t:`simple path`. The :t:`import path prefix` is formed by concatenating the following sequences in order. When concatenation would place two :t:`[path segment]s` next to each other, :t:`namespace qualifier` ``::`` is placed between them.
 
 #. :dp:`fls_gAWsqibl4GLq`
-   Then if the current :t:`use import` is the child of a :t:`nesting import`, prepend the :t:`nesting import`'s :t:`common path prefix` to the :t:`import path prefix`. Repeat this step with the :t:`nesting import` as the current :t:`use import`.
+   For each :t:`nesting import` in which that :t:`use import` is nested and that either has a :t:`common path prefix` or is expressed with a leading :t:`namespace qualifier` ``::``, from outermost to innermost, the sequence is determined as follows:
+
+   * :dp:`fls_H1hL5ogQjruY`
+     If the :t:`nesting import` has a :t:`common path prefix`, then the sequence is that :t:`common path prefix`.
+
+   * :dp:`fls_ZTDNlERRToGG`
+     Otherwise the sequence consists only of the leading :t:`namespace qualifier` ``::`` with which the :t:`nesting import` is expressed.
+
+#. :dp:`fls_IPYvldMqduf4`
+   A final sequence from the :t:`glob import`, :t:`nesting import`, or :t:`simple import` itself, if one of the following cases applies:
+
+   * :dp:`fls_2UyFcB6Our1v`
+     For a :t:`glob import` that has a :t:`common path prefix`, the sequence is that :t:`common path prefix`.
+
+   * :dp:`fls_zth1OR1dU4q6`
+     For a :t:`glob import` that has no :t:`common path prefix` and is expressed with a leading :t:`namespace qualifier` ``::``, the sequence consists only of that :t:`namespace qualifier`.
+
+   * :dp:`fls_irdKqoYzBM0M`
+     For a :t:`nesting import` that has a :t:`common path prefix`, the sequence is that :t:`common path prefix`.
+
+   * :dp:`fls_um11qonx6ncy`
+     For a :t:`nesting import` that has no :t:`common path prefix` and is expressed with a leading :t:`namespace qualifier` ``::``, the sequence consists only of that :t:`namespace qualifier`.
+
+   * :dp:`fls_MOXId37fcNPY`
+     For a :t:`simple import` whose :t:`simple path` is a :t:`multi segment path`, the sequence is the :t:`path prefix` of that :t:`simple path`, obtained by removing its last :t:`path segment` and the :t:`namespace qualifier` ``::`` preceding that :t:`path segment`.
+
+   * :dp:`fls_Z2B0tUmym1gV`
+     For a :t:`simple import` whose :t:`simple path` is a :t:`single segment path` expressed with a leading :t:`namespace qualifier` ``::``, the sequence consists only of that :t:`namespace qualifier`.
 
 :dp:`fls_2bkcn83smy2y`
 A :dt:`simple import` is a :t:`use import` that brings into :t:`scope` an :t:`entity` selected by its :t:`simple import path`, or by its :t:`import path prefix` when its :t:`simple path` ends in :t:`keyword` ``self``.
@@ -1044,8 +1059,17 @@ A :t:`glob import` is a :t:`use import` that brings all :t:`entities <entity>`
 exported by the :t:`module` or :t:`enum` its :t:`import path prefix` resolves to
 into :t:`scope`.
 
+:dp:`fls_BMtRtjJ7gBKT`
+A :t:`use import` whose :t:`common path prefix` or :t:`simple path` is a :t:`global path`, or that is expressed with a leading :t:`namespace qualifier` ``::``, shall not be nested within any :t:`nesting import` that has a :t:`common path prefix` or is expressed with a leading :t:`namespace qualifier` ``::``.
+
+:dp:`fls_UZHHtqJ0ekju`
+If the :t:`import path prefix` of a :t:`simple import` whose :t:`simple path` is expressed as :t:`keyword` ``self`` contains neither :t:`namespace qualifier` ``::`` nor a :t:`path segment`, then the :t:`import path prefix` resolves to the current :t:`module`.
+
 :dp:`fls_JHU0ersYB6eL`
-An :t:`import path prefix` shall resolve to a :t:`module` or :t:`enum`.
+An :t:`import path prefix` that contains a :t:`path segment` shall resolve in the :t:`type namespace` to an :t:`enum` or a :t:`module`, except that if it is the :t:`import path prefix` of a :t:`nesting import` that contains no nested :t:`[use import]s` or of a :t:`simple import` whose :t:`simple path` ends in :t:`keyword` ``self``, it shall resolve in the :t:`type namespace` to an :t:`enum`, a :t:`module`, or a :t:`trait`.
+
+:dp:`fls_b8q44tjwep3r`
+If a :t:`path segment` of the :t:`import path prefix` of a :t:`nesting import` that contains no nested :t:`[use import]s` is expressed as :t:`keyword` ``self``, then that :t:`path segment` shall be the first :t:`path segment` of the :t:`import path prefix`.
 
 :dp:`fls_jlNKxkuhsvX4`
 A :t:`glob import` brings :t:`[name]s` into :t:`scope` as follows:
@@ -1060,16 +1084,16 @@ A :t:`glob import` brings :t:`[name]s` into :t:`scope` as follows:
   :t:`[name]s` of all of the :t:`enum`'s :t:`[enum variant]s` into :t:`scope`.
 
 :dp:`fls_90hQvSh7Bfyg`
-A :dt:`simple import path` is the :t:`path` constructed by appending the last :t:`path segment` of the :t:`path` of the :t:`simple import` to the :t:`import path prefix`.
+A :dt:`simple import path` is the :t:`simple path` constructed by concatenating the :t:`import path prefix` and the last :t:`path segment` of the :t:`simple path` of the :t:`simple import`, placing :t:`namespace qualifier` ``::`` between them if the :t:`import path prefix` ends with a :t:`path segment`. Every :t:`simple import`, including one whose :t:`simple path` ends in :t:`keyword` ``self``, has a :t:`simple import path`.
+
+:dp:`fls_wepu968zqqaw`
+The :t:`[common path prefix]es` and :t:`[simple path]s` written in a :t:`use import` contribute to the constructed :t:`[import path prefix]es` and :t:`[simple import path]s` rather than undergoing independent :t:`simple path resolution`; :t:`simple path resolution` applies to those constructed :t:`[simple path]s`. When an :t:`import path prefix` that is a :t:`simple path`, or a :t:`simple import path`, is a :t:`multi segment path` whose last :t:`path segment` is expressed as :t:`keyword` ``self``, all legality rules for :t:`[path]s` still apply to the full :t:`simple path`. To resolve such a :t:`simple path`, :t:`simple path resolution` resolves its :t:`path prefix`, obtained by removing its last :t:`path segment` and the :t:`namespace qualifier` ``::`` preceding that :t:`path segment`, as a complete :t:`simple path` in the :t:`type namespace`; both the final :t:`path segment` expressed as :t:`keyword` ``self`` and the full :t:`simple path` resolve to that :t:`entity` rather than searching for a :t:`candidate selected entity` for the final :t:`path segment`.
 
 :dp:`fls_wRmvtgQkFA6w`
 A :t:`simple import` brings :t:`[name]s` into :t:`scope` as follows:
 
 * :dp:`fls_yY58pFpkig9o`
-  If the :t:`simple import` appears in a :t:`nesting import` and the last :t:`path segment` of its :t:`simple path` is expressed as :t:`keyword` ``self``, then the :t:`simple import` brings the :t:`entity` in :t:`type namespace` that the :t:`import path prefix` resolves to into :t:`scope`.
-
-* :dp:`fls_ar03D5rxjzy0`
-  If the :t:`simple path` is expressed as :t:`keyword` ``self``, then the :t:`simple import` brings the :t:`entity` that its :t:`import path prefix` resolves to into :t:`scope`.
+  If the :t:`simple path` of the :t:`simple import` ends in :t:`keyword` ``self``, then the :t:`simple import` brings the :t:`entity` in the :t:`type namespace` that its :t:`import path prefix` resolves to and that is visible from the location of the :t:`simple import` into :t:`scope`; when not subject to a :t:`renaming`, that :t:`entity` is brought into :t:`scope` under the :t:`name` of the last :t:`path segment` of its :t:`import path prefix`.
 
 * :dp:`fls_ce73bg0BqV1X`
   Otherwise bring all :t:`entities <entity>` that the :t:`simple import path`
@@ -1085,10 +1109,10 @@ An :t:`entity` imported by a :t:`simple import` subject to a
 An :t:`entity` imported by a :t:`simple import` subject to a :t:`renaming` with character underscore ``_`` is added into :t:`scope` without a :t:`name`.
 
 :dp:`fls_ldr7tsuqw34s`
-A :t:`nesting import` is a :t:`use import` that provides a common :t:`common path prefix` for its nested :t:`[use import]s`.
+A :t:`nesting import` is a :t:`use import` that groups zero or more nested :t:`[use import]s` and may provide a :t:`common path prefix` or a leading :t:`namespace qualifier` ``::`` for them.
 
 :dp:`fls_iNUBX5fJAI1N`
-A :t:`glob import` outside of a :t:`nesting import` without a :t:`common path prefix` is rejected, but may still be consumed by :t:`[macro]s`.
+The :t:`import path prefix` of a :t:`glob import` shall contain a :t:`path segment`, and when a :t:`glob import` is, or is nested within, a :t:`use import` that is an :t:`item` declared directly in a :t:`module`, its :t:`import path prefix` shall not resolve to that :t:`module`.
 
 :dp:`fls_wB3fVglLOqbZ`
 It is a static error if two :t:`[glob import]s` import the same :t:`name` in the
@@ -1100,16 +1124,16 @@ If two :t:`[glob import]s` import the same :t:`entity` under the same :t:`name`,
 the :t:`visibility` of the :t:`name` is the most permissive one.
 
 :dp:`fls_RUiFQ17bmRLt`
-When a :t:`path segment` expressed as :t:`keyword` ``self`` is used to import the current :t:`module`, the imported :t:`entity` shall be subject to a :t:`renaming`.
+A :t:`simple import` whose :t:`simple path` ends in :t:`keyword` ``self`` shall be subject to a :t:`renaming` if its :t:`import path prefix` does not contain a :t:`path segment` or the last :t:`path segment` of its :t:`import path prefix` is expressed as :t:`keyword` ``self``.
 
 :dp:`fls_sUhnfV62HJrb`
-A :t:`use import` with a single :t:`path segment` expressed as either :t:`keyword` ``crate`` or :t:`keyword` ``$crate`` shall be subject to a :t:`renaming`.
+A :t:`simple import` shall be subject to a :t:`renaming` if the last :t:`path segment` of its :t:`simple import path` is expressed as :t:`keyword` ``crate`` or :t:`keyword` ``$crate``, or if its :t:`simple path` ends in :t:`keyword` ``self`` and the last :t:`path segment` of its :t:`import path prefix` is expressed as :t:`keyword` ``crate`` or :t:`keyword` ``$crate``.
 
 :dp:`fls_QGdeRTe0H1Uc`
-When a :t:`path segment` expressed as :t:`keyword` ``super`` is used to import a parent :t:`module`, the imported :t:`entity` shall be subject to a :t:`renaming`.
+A :t:`simple import` shall be subject to a :t:`renaming` if the last :t:`path segment` of its :t:`simple import path` is expressed as :t:`keyword` ``super``, or if its :t:`simple path` ends in :t:`keyword` ``self`` and the last :t:`path segment` of its :t:`import path prefix` is expressed as :t:`keyword` ``super``.
 
 :dp:`fls_aam34hsRmKU2`
-A :t:`simple import` whose :t:`import path prefix` consists only of :t:`namespace qualifier` ``::`` and whose :t:`simple path` consists of a single :t:`path segment` expressed as :t:`keyword` ``self`` shall not be used.
+The :t:`import path prefix` of a :t:`simple import` whose :t:`simple path` ends in :t:`keyword` ``self`` shall not consist only of :t:`namespace qualifier` ``::``.
 
 :dp:`fls_LV94x3HlpBWk`
 A :t:`simple import` shall not refer to :t:`[enum variant]s` through a :t:`type alias`.
@@ -1151,7 +1175,7 @@ Shadowing
 .. rubric:: Legality Rules
 
 :dp:`fls_ob0riinmitkl`
-:t:`Shadowing` is a property of :t:`[name]s`. A :t:`name` is said to be :t:`shadowed` when another :t:`name` with the same characters is introduced in the same :t:`scope` within the same :t:`namespace`, effectively hiding it. A :t:`name` cannot be referred to by any means once it is :t:`shadowed`.
+:t:`Shadowing` is a property of :t:`[name]s`. A :t:`name` is said to be :t:`shadowed` when another :t:`name` with the same characters is introduced in the same :t:`scope` within the same :t:`namespace`, effectively hiding it. A :t:`name` introduced by the :t:`external prelude` may still be used as the leftmost :t:`path segment` of a :t:`global path`, where it resolves to the :t:`entity` in the :t:`external prelude` in accordance with :p:`fls_atvnwly4w8g2`. During :t:`resolution` of a :t:`use import`, a :t:`macro invocation`, or an :t:`attribute`, the leftmost :t:`path segment` of a :t:`simple path` that is not a :t:`global path` shall not resolve to a :t:`name` brought into a :t:`scope` by a :t:`glob import` when another eligible :t:`name` with the same characters in the same :t:`namespace` that refers to a different :t:`entity` is :t:`in scope` from an enclosing :t:`scope` outside that :t:`scope` or from a :t:`prelude`, nor to a :t:`name` resulting from a :t:`macro expansion` that does not also enclose that :t:`simple path` when another eligible :t:`name` with the same characters in the same :t:`namespace` that refers to a different :t:`entity` is :t:`in scope` from outside that :t:`macro expansion`, nor to a :t:`name` resulting from :t:`macro expansion` that is introduced into a :t:`scope` when a :t:`glob import` brings another eligible :t:`name` with the same characters in the same :t:`namespace` that refers to a different :t:`entity` into that :t:`scope`. In the :t:`macro namespace`, only :t:`[name]s` referring to :t:`[declarative macro]s` and :t:`[function-like macro]s` are eligible for a :t:`macro invocation`, only :t:`[name]s` referring to :t:`[attribute macro]s`, :t:`[built-in attribute]s`, and :t:`[derive macro]s` are eligible for an :t:`attribute`, and all :t:`[name]s` in the :t:`macro namespace` are eligible for a :t:`use import`; in every other :t:`namespace`, all :t:`[name]s` are eligible. As an exception, during :t:`resolution` of a :t:`macro invocation`, a :t:`simple path` consisting of ``panic`` may resolve to a :t:`name` brought into a :t:`scope` by a :t:`glob import` when that :t:`name` refers to one of the :t:`[macro]s` :std:`core::panic` and :std:`std::panic` and the only competing eligible :t:`name` in the :t:`macro namespace` is the other of those :t:`[macro]s` :t:`in scope` from the :t:`core prelude` or the standard library :t:`prelude`, in which case the :t:`name` brought into :t:`scope` by the :t:`glob import` takes precedence over the :t:`prelude name`.
 
 :dp:`fls_fslg89a70e3n`
 No :t:`name` shall be :t:`shadowed` except for
@@ -1591,9 +1615,6 @@ follows:
 The resolution of the rightmost :t:`path segment` is determined based on the
 :t:`path resolution` kind, where the :t:`name` of the
 :t:`candidate selected entity` is restricted by the :t:`namespace context`.
-
-:dp:`fls_bATFGtxjKq0B`
-It is a static error if the leftmost :t:`path segment` is an :t:`identifier` introduced by the :t:`external prelude` that is also :t:`shadowed <shadowing>`.
 
 .. _fls_bbso3c45kr9z:
 
