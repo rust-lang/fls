@@ -657,8 +657,7 @@ A :t:`discriminant initializer` shall be specified only when all :t:`[enum
 variant]s` appear without an :s:`EnumVariantKind`.
 
 :dp:`fls_pijczoq4k9ij`
-The :t:`type` of the :t:`expression` of a :t:`discriminant initializer` shall
-be either:
+The :t:`type` of the :t:`expression` of a :t:`discriminant initializer` shall be either:
 
 * :dp:`fls_x7nh42on06bg`
   The :t:`type` of the :t:`primitive representation` specified by :t:`attribute`
@@ -1518,15 +1517,10 @@ interoperable with the :t:`C` language.
 combine :t:`C representation` and :t:`primitive representation`.
 
 :dp:`fls_ml4khttq3w5k`
-:t:`Transparent representation` applies only to an :t:`enum type` with a
-single :t:`enum variant` or a :t:`struct type` where the :t:`struct type` or
-:t:`enum variant` has a single :t:`field` of non-zero :t:`size` and any number
-of :t:`[field]s` of :t:`size` zero and :t:`alignment` one.
+:t:`Transparent representation` applies only to an :t:`enum type` with a single :t:`enum variant` or a :t:`struct type` where the :t:`struct type` or :t:`enum variant` has a single :t:`field` of non-zero :t:`size` and any number of :t:`[field]s` of :t:`size` zero and :t:`alignment` one.
 
 :dp:`fls_9q2iqzbup8oy`
-:t:`[Type]s` subject to :t:`transparent representation` have the same
-:t:`type representation` as the :t:`type` of their :t:`field` with non-zero
-:t:`size`.
+:t:`[Type]s` subject to :t:`transparent representation` have the same :t:`type representation` as the :t:`type` of their :t:`field` with non-zero :t:`size`.
 
 :dp:`fls_fsbf6ist38ix`
 :t:`Type representation` may be specified using :t:`attribute` :c:`repr`. An
@@ -1574,8 +1568,7 @@ It is a static error if the :t:`discriminant type` cannot hold all the
 :t:`discriminant` :t:`[value]s` of an :t:`enum type`.
 
 :dp:`fls_zhle0rb0vhpc`
-An :t:`enum type` subject to :t:`transparent representation` shall have a single
-:t:`enum variant` with
+An :t:`enum type` subject to :t:`transparent representation` shall have a single :t:`enum variant` with
 
 * :dp:`fls_45f57s1gmmh5`
   a single :t:`field` of non-zero :t:`size`, or
@@ -1601,10 +1594,7 @@ representation` has the same :t:`type representation` as a :t:`union type` with
     the :t:`enum variant`, in the same declarative order.
 
 :dp:`fls_k907i6w83s2`
-An :t:`enum type` subject to :t:`transparent representation` has the same
-:t:`type representation` as the single :t:`field` of non-zero :t:`size` of its
-:t:`enum variant` if one is present, otherwise the :t:`enum type` has :t:`size`
-zero and :t:`alignment` one.
+An :t:`enum type` subject to :t:`transparent representation` has the same :t:`type representation` as the single :t:`field` of non-zero :t:`size` of its :t:`enum variant` if one is present, otherwise the :t:`enum type` has :t:`size` zero and :t:`alignment` one.
 
 .. _fls_rjxpof29a3nl:
 
@@ -1659,10 +1649,7 @@ A :t:`struct type` subject to :t:`transparent representation` shall have:
   Any number of :t:`[field]s` of :t:`size` zero and :t:`alignment` one.
 
 :dp:`fls_hvkalvr4e2v0`
-A :t:`struct type` subject to :t:`transparent representation` has the same
-:t:`type representation` as the single :t:`field` of non-zero :t:`size` if one
-is present, otherwise the :t:`struct type` has :t:`size` zero and :t:`alignment`
-one.
+A :t:`struct type` subject to :t:`transparent representation` has the same :t:`type representation` as the single :t:`field` of non-zero :t:`size` if one is present, otherwise the :t:`struct type` has :t:`size` zero and :t:`alignment` one.
 
 .. _fls_cmq8ogs84ivh:
 
@@ -1740,14 +1727,10 @@ If one of the two :t:`[type]s` is a :t:`type variable`, :t:`type unification`
 proceeds as follows:
 
 #. :dp:`fls_EoEbldkKBQW0`
-   If either :t:`type` is a :t:`global type variable`, the
-   :t:`global type variable` is assigned the :t:`type` of the other unification
-   operand.
+   If either :t:`type` is a :t:`global type variable`, the :t:`global type variable` is assigned the :t:`type` of the other unification operand.
 
 #. :dp:`fls_16ZDp8PaKi5P`
-   Otherwise, if either :t:`type` is a :t:`diverging type variable`, the
-   :t:`diverging type variable` is assigned the :t:`type` of the other
-   unification operand.
+   Otherwise, if either :t:`type` is a :t:`diverging type variable`, the :t:`diverging type variable` is assigned the :t:`type` of the other unification operand.
 
 #. :dp:`fls_pGRLTACDvzv2`
    Otherwise, if one :t:`type` ``T`` is an :t:`integer type variable`, behavior
@@ -1916,9 +1899,7 @@ Type Coercion
 .. rubric:: Legality Rules
 
 :dp:`fls_w5pjcj9qmgbv`
-:t:`Type coercion` is an implicit operation that changes the :t:`type` of a
-:t:`value`. Any implicit conversion allowed by :t:`type coercion` can be made
-explicit using a :t:`type cast expression`.
+:t:`Type coercion` is an implicit operation that changes the :t:`type` of a :t:`value`. Any implicit conversion allowed by :t:`type coercion` can be made explicit using a :t:`type cast expression`.
 
 :dp:`fls_5v0n2a32bk95`
 A :t:`type coercion` takes place at a :t:`coercion site` or within a
@@ -2008,12 +1989,10 @@ occur when:
   a :t:`function pointer type` and the source's :t:`function signature` is a :t:`subtype` of the target's :t:`function signature`.
 
 * :dp:`fls_2uv1r0gni1fk`
-  The source :t:`type` is a non-capturing :t:`closure type`, the target
-  :t:`type` is a :t:`function pointer type` and the source's :t:`function signature` is a :t:`subtype` of the target's :t:`function signature`.
+  The source :t:`type` is a non-capturing :t:`closure type`, the target :t:`type` is a :t:`function pointer type` and the source's :t:`function signature` is a :t:`subtype` of the target's :t:`function signature`.
 
 * :dp:`fls_sf0c3fbx8z57`
-  The source :t:`type` is the :t:`never type` and the target :t:`type` is any
-  :t:`type`.
+  The source :t:`type` is the :t:`never type` and the target :t:`type` is any :t:`type`.
 
 * :dp:`fls_SYnFJBhi0IWj`
   The source :t:`type` is a :t:`trait object type` and the target :t:`type` is a :t:`trait object type` with the same or no :t:`principal trait`, and the target :t:`type` has the same or less non-:t:`principal trait` :t:`[trait bound]s`.
@@ -2070,8 +2049,7 @@ where
 and the target ``type`` is ``S<..., U, ...>``.
 
 :dp:`fls_da4w32rsrwxc`
-:dt:`Least upper bound coercion` is a :t:`multi-[type coercion]` that is used in
-the following scenarios:
+:dt:`Least upper bound coercion` is a :t:`multi-[type coercion]` that is used in the following scenarios:
 
 * :dp:`fls_zi5311z1w7re`
   To find the common :t:`type` of multiple :t:`if expression` branches.
@@ -2093,12 +2071,10 @@ the following scenarios:
   To find the common :t:`type` of the :t:`tail expression` :t:`type` and the :t:`[break type]s` of all :t:`[break expression]s` associated with an :t:`labeled block expression`.
 
 * :dp:`fls_yoreux8tn65x`
-  To find the :t:`return type` of a :t:`closure expression` with multiple
-  :t:`[return expression]s`.
+  To find the :t:`return type` of a :t:`closure expression` with multiple :t:`[return expression]s`.
 
 * :dp:`fls_r11shke69uu6`
-  To find the :t:`return type` of a :t:`function` with multiple
-  :t:`[return expression]s`.
+  To find the :t:`return type` of a :t:`function` with multiple :t:`[return expression]s`.
 
 :dp:`fls_ky7ykpufb95t`
 :t:`Least upper bound coercion` considers a set of source :t:`[type]s` ``T1``,
@@ -2113,19 +2089,13 @@ obtained as follows:
    ``TN``
 
    #. :dp:`fls_iqtmhn8flws7`
-      If ``TC`` can be coerced to ``U``, then continue with the next source
-      :t:`type`.
+      If ``TC`` can be coerced to ``U``, then continue with the next source :t:`type`.
 
    #. :dp:`fls_sr8d5har4s03`
-      Otherwise, if ``U`` can be coerced to ``TC``, make ``TC`` the target
-      :t:`type` ``U``.
+      Otherwise, if ``U`` can be coerced to ``TC``, make ``TC`` the target :t:`type` ``U``.
 
    #. :dp:`fls_92pwnd1xbp5r`
-      Otherwise, if ``TC`` and ``U`` are non-capturing :t:`[closure type]s`,
-      :t:`[function item type]s`, :t:`[function pointer type]s`, or a
-      combination of those :t:`[type]s`, and a :t:`function pointer type` exists
-      that both ``TC`` and ``U`` can coerce to, make that
-      :t:`function pointer type` be target :t:`type` ``U``.
+      Otherwise, if ``TC`` and ``U`` are non-capturing :t:`[closure type]s`, :t:`[function item type]s`, :t:`[function pointer type]s`, or a combination of those :t:`[type]s`, and a :t:`function pointer type` exists that both ``TC`` and ``U`` can coerce to, make that :t:`function pointer type` be target :t:`type` ``U``.
 
    #. :dp:`fls_bWHQIL4DSN4S`
       Otherwise, no coercion is performed.
@@ -2149,8 +2119,7 @@ for equality by structure.
 The following :t:`[type]s` are :t:`structurally equal`:
 
 * :dp:`fls_emcNJzl2tHSA`
-  :c:`Bool`, :c:`char`, :t:`[function pointer type]s`, :t:`[integer type]s`,
-  :c:`str`,  and :t:`[raw pointer type]s`.
+  :c:`Bool`, :c:`char`, :t:`[function pointer type]s`, :t:`[integer type]s`, :c:`str`,  and :t:`[raw pointer type]s`.
 
 * :dp:`fls_HpWSAfaTA1Dz`
   An :t:`abstract data type`, if it implements the
@@ -2271,8 +2240,7 @@ A :t:`type inference root` imposes an :dt:`expected type` on its :t:`expression`
 depending on the :t:`type inference root` as follows:
 
 * :dp:`fls_P9uiamxA4HE3`
-  The :t:`expected type` of a :t:`constant argument` is the :t:`type ascription`
-  of the :t:`constant parameter`.
+  The :t:`expected type` of a :t:`constant argument` is the :t:`type ascription` of the :t:`constant parameter`.
 
 * :dp:`fls_5d4hw3gj4w4n`
   The :t:`expected type` of the :t:`expression` of a :t:`constant initializer`
@@ -2309,8 +2277,7 @@ A :t:`type variable` is a placeholder used during :t:`type inference` to stand
 in for an undetermined :t:`type` of an :t:`expression` or a :t:`pattern`.
 
 :dp:`fls_gDalJm1XS0mi`
-A :t:`global type variable` is a :t:`type variable` that can refer to any
-:t:`type`.
+A :t:`global type variable` is a :t:`type variable` that can refer to any :t:`type`.
 
 :dp:`fls_7ov36fpd9mwe`
 An :t:`integer type variable` is a :t:`type variable` that can refer only to
@@ -2321,8 +2288,7 @@ A :t:`floating-point type variable` is a :t:`type variable` that can refer only
 to :t:`[floating-point type]s`.
 
 :dp:`fls_bXQ63GYYDuMp`
-A :t:`diverging type variable` is a :t:`type variable` that can refer to any
-:t:`type` and originates from a :t:`diverging expression`.
+A :t:`diverging type variable` is a :t:`type variable` that can refer to any :t:`type` and originates from a :t:`diverging expression`.
 
 :dp:`fls_JryXiKBIFvF3`
 A :dt:`lifetime variable` is a placeholder used during :t:`type inference` to
@@ -2341,11 +2307,7 @@ some other :t:`lifetime`. Such requirements are referred to as
 :dt:`[obligation]s` and are detailed in the inference rules below.
 
 :dp:`fls_9dSltJ6U98Fo`
-If insufficient :t:`type` information is available at the time an
-:t:`obligation` is introduced, it may be deferred to be resolved later.
-Any time new :t:`type` information is derived during :t:`type inference`, the
-tool attempts to resolve all outstanding :t:`[obligation]s` and propagate
-any resulting :t:`type` information via :t:`type unification`.
+If insufficient :t:`type` information is available at the time an :t:`obligation` is introduced, it may be deferred to be resolved later. Any time new :t:`type` information is derived during :t:`type inference`, the tool attempts to resolve all outstanding :t:`[obligation]s` and propagate any resulting :t:`type` information via :t:`type unification`.
 
 :dp:`fls_v5dWGuBKvQSJ`
 When an :t:`associated type` ``<Type as Trait>::Assoc`` is referenced within a
@@ -2367,18 +2329,13 @@ inference rules below), an :t:`obligation` requiring that ``Type`` implements
       For each :t:`expression`, apply the :t:`expression` inference rules outlined below.
 
 #. :dp:`fls_X8kLC7JwiF0A`
-   If there are any remaining :t:`[integer type variable]s` that have not been
-   unified with a concrete :t:`integer type`, perform integer type fallback by
-   unifying them with :c:`i32`.
+   If there are any remaining :t:`[integer type variable]s` that have not been unified with a concrete :t:`integer type`, perform integer type fallback by unifying them with :c:`i32`.
 
 #. :dp:`fls_ZFQhOxO3jpby`
-   If there are any remaining :t:`[floating-point type variable]s` that have not
-   been unified with a concrete :t:`floating-point type`, perform floating-point
-   type fallback by unifying them with :c:`f64`.
+   If there are any remaining :t:`[floating-point type variable]s` that have not been unified with a concrete :t:`floating-point type`, perform floating-point type fallback by unifying them with :c:`f64`.
 
 #. :dp:`fls_l1G52a0qqEes`
-   If there are any remaining :t:`[diverging type variable]s` that have not been
-   unified with a concrete :t:`type`, unify them with the :t:`unit type`.
+   If there are any remaining :t:`[diverging type variable]s` that have not been unified with a concrete :t:`type`, unify them with the :t:`unit type`.
 
 #. :dp:`fls_Tx4Sx4Qy8y2d`
    If there are any remaining :t:`[global type variable]s` that have not been
@@ -2408,9 +2365,7 @@ The :t:`type inference` rules for :t:`[statement]s` are as follows:
      :t:`type` with the :t:`type` of the :t:`pattern`.
 
   #. :dp:`fls_5v6TR7oqOwFM`
-     If the :t:`let statement` has a :t:`let initializer`, apply the
-     :t:`expression` inference rules outlined below to the contained :t:`expression`,
-     with the :t:`expected type` set to the type of the :t:`pattern`.
+     If the :t:`let statement` has a :t:`let initializer`, apply the :t:`expression` inference rules outlined below to the contained :t:`expression`, with the :t:`expected type` set to the type of the :t:`pattern`.
 
   #. :dp:`fls_Gwx0Kfx68DXL`
      If the :t:`let statement` has a :t:`let initializer` with a
@@ -2419,73 +2374,45 @@ The :t:`type inference` rules for :t:`[statement]s` are as follows:
      the :t:`never type`.
 
 :dp:`fls_J6ydUCCJp1Sn`
-:t:`Type inference` of :t:`[expression]s` may incorporate an :t:`expected type`,
-derived from the context the :t:`expression` appears in. If the :t:`expression`
-is a :t:`coercion site` or a :t:`coercion-propagating expression`, the :t:`type`
-derived via :t:`type inference` may be coerced to the :t:`expected type`. If no
-:t:`type coercion` to the :t:`expected type` is possible, or the :t:`expression`
-is not a :t:`coercion site` or a :t:`coercion-propagating expression`, the
-inferred :t:`expression` :t:`type` is unified with the :t:`expected type`.
+:t:`Type inference` of :t:`[expression]s` may incorporate an :t:`expected type`, derived from the context the :t:`expression` appears in. If the :t:`expression` is a :t:`coercion site` or a :t:`coercion-propagating expression`, the :t:`type` derived via :t:`type inference` may be coerced to the :t:`expected type`. If no :t:`type coercion` to the :t:`expected type` is possible, or the :t:`expression` is not a :t:`coercion site` or a :t:`coercion-propagating expression`, the inferred :t:`expression` :t:`type` is unified with the :t:`expected type`.
 
 :dp:`fls_FSQqHs8T4bUx`
 The :t:`type inference` rules for :t:`[expression]s` are as follows:
 
 * :dp:`fls_0HHC1iOk5dwz`
-  An :t:`if expression` is inferred by inferring its :t:`subject expression`
-  with an :t:`expected type` of :c:`bool`, then inferring its
-  :t:`block expression` with the :t:`expected type` of the :t:`if expression`.
-  Then, if the :t:`if expression` has an :t:`else expression`, apply the
-  inference rules below to it.
+  An :t:`if expression` is inferred by inferring its :t:`subject expression` with an :t:`expected type` of :c:`bool`, then inferring its :t:`block expression` with the :t:`expected type` of the :t:`if expression`. Then, if the :t:`if expression` has an :t:`else expression`, apply the inference rules below to it.
 
 * :dp:`fls_QZWTS0Giy3I3`
-  An :t:`if let expression` is inferred by inferring its
-  :t:`subject let expression` with the :t:`expected type` set to the :t:`type`
-  of its :t:`pattern`, then inferring its :t:`block expression` with the
-  :t:`expected type` of the :t:`if-let expression`. If the
-  :t:`if let expression` has an :t:`else expression`, apply the inference rules
-  below to it.
+  An :t:`if let expression` is inferred by inferring its :t:`subject let expression` with the :t:`expected type` set to the :t:`type` of its :t:`pattern`, then inferring its :t:`block expression` with the :t:`expected type` of the :t:`if-let expression`. If the :t:`if let expression` has an :t:`else expression`, apply the inference rules below to it.
 
 * :dp:`fls_KJsIu1lgVZxP`
   An :t:`else expression` that is part of an :t:`if expression` or
   :t:`if let expression` is inferred as follows:
 
   * :dp:`fls_KRQxdSav1KBA`
-    If the :t:`else expression` has a :t:`block expression`, infer the
-    :t:`block expression` with the :t:`expected type` of the :t:`if expression`
-    or :t:`if let expression`.
+    If the :t:`else expression` has a :t:`block expression`, infer the :t:`block expression` with the :t:`expected type` of the :t:`if expression` or :t:`if let expression`.
 
   * :dp:`fls_Mcpwyvz47SoG`
-    If the :t:`else expression` has an :t:`if expression`, infer that nested
-    :t:`if expression` with the :t:`expected type` of the original
-    :t:`if expression`, then :t:`unify` its :t:`type` with the :t:`type` of
-    the original :t:`if expression` or :t:`if let expression`.
+    If the :t:`else expression` has an :t:`if expression`, infer that nested :t:`if expression` with the :t:`expected type` of the original :t:`if expression`, then :t:`unify` its :t:`type` with the :t:`type` of the original :t:`if expression` or :t:`if let expression`.
 
   * :dp:`fls_34AQ9g7xhdUj`
-    Otherwise, the :t:`else expression` has an :t:`if let expression`. Infer
-    that nested :t:`if let expression` with the :t:`expected type` of the
-    original :t:`if expression`, then :t:`unify` its :t:`type` with the
-    :t:`type` of the original :t:`if expression` or :t:`if let expression`.
+    Otherwise, the :t:`else expression` has an :t:`if let expression`. Infer that nested :t:`if let expression` with the :t:`expected type` of the original :t:`if expression`, then :t:`unify` its :t:`type` with the :t:`type` of the original :t:`if expression` or :t:`if let expression`.
 
 * :dp:`fls_4ZT35povCL04`
   A :t:`match expression` is inferred as follows:
 
   #. :dp:`fls_62OcWZaVN9hh`
-     :t:`Unify` the :t:`[type]s` of the :t:`[pattern]s` of every :t:`match arm`,
-     then infer the :t:`subject expression` with the :t:`expected type` set to
-     the :t:`type` of the :t:`[pattern]s`.
+     :t:`Unify` the :t:`[type]s` of the :t:`[pattern]s` of every :t:`match arm`, then infer the :t:`subject expression` with the :t:`expected type` set to the :t:`type` of the :t:`[pattern]s`.
 
   #. :dp:`fls_st9onPgDrc8y`
      Infer each :t:`match arm guard operand` and each
      :t:`match arm guard condition operand` with :t:`expected type` :c:`bool`.
 
   #. :dp:`fls_vQ3tHg9XmDkF`
-     Infer each :t:`match arm guard scrutinee` with the :t:`expected type` set
-     to the :t:`type` of the :t:`pattern` of the related
-     :t:`match arm guard let pattern`.
+     Infer each :t:`match arm guard scrutinee` with the :t:`expected type` set to the :t:`type` of the :t:`pattern` of the related :t:`match arm guard let pattern`.
 
   #. :dp:`fls_F999gqcBfff9`
-     Infer the :t:`match arm body` of every :t:`match arm` with the
-     :t:`expected type` of the :t:`match expression`.
+     Infer the :t:`match arm body` of every :t:`match arm` with the :t:`expected type` of the :t:`match expression`.
 
 * :dp:`fls_Esa4ST7lLp8T`
   A :t:`for loop expression` is inferred by unifying the :t:`type` of its
@@ -2494,15 +2421,10 @@ The :t:`type inference` rules for :t:`[expression]s` are as follows:
   inferring its :t:`loop body`.
 
 * :dp:`fls_9GDElCkL1UbH`
-  A :t:`while let loop expression` is inferred by unifying the :t:`type` of its
-  :t:`subject let expression` with the :t:`type` of its :t:`pattern`, and then
-  inferring its :t:`loop body`.
+  A :t:`while let loop expression` is inferred by unifying the :t:`type` of its :t:`subject let expression` with the :t:`type` of its :t:`pattern`, and then inferring its :t:`loop body`.
 
 * :dp:`fls_0eATa6RtDNtA`
-  An :t:`array expression` using an :t:`array element constructor` is inferred
-  by attempting a :t:`least upper bound coercion` from each element :t:`type` to
-  the :t:`expected type`. If no such :t:`type coercion` is possible, all element
-  :t:`[type]s` are unified instead.
+  An :t:`array expression` using an :t:`array element constructor` is inferred by attempting a :t:`least upper bound coercion` from each element :t:`type` to the :t:`expected type`. If no such :t:`type coercion` is possible, all element :t:`[type]s` are unified instead.
 
 * :dp:`fls_q1JZZMxqWXCk`
   A :t:`negation expression` is inferred as follows:
@@ -2524,10 +2446,7 @@ The :t:`type inference` rules for :t:`[expression]s` are as follows:
          - :std:`core::ops::Neg`
 
   #. :dp:`fls_lDkPMB5UI58B`
-     Infer the :t:`type` of the :t:`expression` to be the :t:`associated type`
-     ``<T as Trait>::Output``, where ``T`` is the :t:`type` of the
-     :t:`operand`, and ``Trait`` is the operator :t:`trait` determined from
-     the table above.
+     Infer the :t:`type` of the :t:`expression` to be the :t:`associated type` ``<T as Trait>::Output``, where ``T`` is the :t:`type` of the :t:`operand`, and ``Trait`` is the operator :t:`trait` determined from the table above.
 
 * :dp:`fls_JKZHF3ZDHshw`
   A :t:`bit expression` or :t:`arithmetic expression` is inferred as follows:
@@ -2573,22 +2492,13 @@ The :t:`type inference` rules for :t:`[expression]s` are as follows:
          - :std:`core::ops::Shr`
 
   #. :dp:`fls_nHt0LVSiwTB3`
-     If the :t:`expression` is a :t:`shift left expression` or a
-     :t:`shift right expression`, and the :t:`expected type` is an
-     :t:`integer type`, :t:`unify` the :t:`type` of the :t:`left operand` with
-     the :t:`expected type`.
+     If the :t:`expression` is a :t:`shift left expression` or a :t:`shift right expression`, and the :t:`expected type` is an :t:`integer type`, :t:`unify` the :t:`type` of the :t:`left operand` with the :t:`expected type`.
 
   #. :dp:`fls_sLCBZ3vG1AWs`
-     If the :t:`expression` is neither a :t:`shift left expression` nor a
-     :t:`shift right expression`, and the :t:`expected type` is a
-     :t:`numeric type`, :t:`unify` the :t:`[type]s` of both :t:`[operand]s` with
-     the :t:`expected type`.
+     If the :t:`expression` is neither a :t:`shift left expression` nor a :t:`shift right expression`, and the :t:`expected type` is a :t:`numeric type`, :t:`unify` the :t:`[type]s` of both :t:`[operand]s` with the :t:`expected type`.
 
   #. :dp:`fls_mCISAdm7sjRs`
-     Infer the :t:`type` of the :t:`expression` to be the :t:`associated type`
-     ``<L as Trait<R>>::Output``, where ``L`` is the :t:`type` of the
-     :t:`left operand`, ``Trait`` is the operator :t:`trait` determined from
-     the table above, and ``R`` is the :t:`type` of the :t:`right operand`.
+     Infer the :t:`type` of the :t:`expression` to be the :t:`associated type` ``<L as Trait<R>>::Output``, where ``L`` is the :t:`type` of the :t:`left operand`, ``Trait`` is the operator :t:`trait` determined from the table above, and ``R`` is the :t:`type` of the :t:`right operand`.
 
 * :dp:`fls_Fv8fj9R8prUV`
   A :t:`compound assignment expression` is inferred as follows:
@@ -2634,55 +2544,36 @@ The :t:`type inference` rules for :t:`[expression]s` are as follows:
          - :std:`core::ops::ShrAssign`
 
   #. :dp:`fls_CVfHkJq1PixR`
-     Introduce an :t:`obligation` ``L: $Trait<R>``, where ``L`` is the
-     :t:`type` of the :t:`assigned operand`, ``Trait`` is the operator
-     :t:`trait` determined from the table above, and ``R`` is the :t:`type` of
-     the :t:`modifying operand`.
+     Introduce an :t:`obligation` ``L: $Trait<R>``, where ``L`` is the :t:`type` of the :t:`assigned operand`, ``Trait`` is the operator :t:`trait` determined from the table above, and ``R`` is the :t:`type` of the :t:`modifying operand`.
 
   #. :dp:`fls_0RZ7w0YqmzE3`
      The :t:`type` of the :t:`expression` is the :t:`unit type`.
 
 * :dp:`fls_YppNCEPMYqWJ`
-  A :t:`comparison expression` is inferred by introducing an :t:`obligation`
-  ``L: PartialEq<R>``, where ``L`` is the :t:`type` of the :t:`left operand`,
-  and ``R`` is the :t:`type` of the :t:`right operand`. The :t:`type` of the
-  :t:`expression` is :c:`bool`.
+  A :t:`comparison expression` is inferred by introducing an :t:`obligation` ``L: PartialEq<R>``, where ``L`` is the :t:`type` of the :t:`left operand`, and ``R`` is the :t:`type` of the :t:`right operand`. The :t:`type` of the :t:`expression` is :c:`bool`.
 
 * :dp:`fls_SZmiJjI43fQL`
-  An :t:`assignment expression` is inferred by unifying the :t:`type` of its
-  :t:`assignee operand` with the :t:`type` of its :t:`value operand`.
+  An :t:`assignment expression` is inferred by unifying the :t:`type` of its :t:`assignee operand` with the :t:`type` of its :t:`value operand`.
 
 * :dp:`fls_ipWTrhF4xakC`
-  A :t:`closure expression` is inferred by deducing its signature from the
-  surrounding context, unifying the deduced :t:`closure parameter` :t:`[type]s`
-  and return :t:`type` with the user-written :t:`closure parameter`
-  :t:`[pattern]s` and :t:`[type ascription]s` and return :t:`type`, and then
-  inferring the :t:`closure body` with the :t:`expected type` set to the
-  closure's return :t:`type`. The closure signature is deduced as follows:
+  A :t:`closure expression` is inferred by deducing its signature from the surrounding context, unifying the deduced :t:`closure parameter` :t:`[type]s` and return :t:`type` with the user-written :t:`closure parameter` :t:`[pattern]s` and :t:`[type ascription]s` and return :t:`type`, and then inferring the :t:`closure body` with the :t:`expected type` set to the closure's return :t:`type`. The closure signature is deduced as follows:
 
   * :dp:`fls_zgRFKbfdI6ro`
     If the :t:`expected type` is a :t:`function pointer type`, the closure
     signature is the signature of that :t:`function pointer type`.
 
   * :dp:`fls_z2UkZX5Qdmws`
-    Otherwise, if there is a pending :t:`obligation` requiring that the
-    :t:`expected type` implements :std:`core::ops::FnOnce` or a :t:`trait` that
-    has :std:`core::ops::FnOnce` as one of its :t:`[supertrait]s`, derive the
-    closure signature from the parameters and return :t:`type` of the
-    :std:`core::ops::FnOnce` :t:`bound` or :t:`supertrait`.
+    Otherwise, if there is a pending :t:`obligation` requiring that the :t:`expected type` implements :std:`core::ops::FnOnce` or a :t:`trait` that has :std:`core::ops::FnOnce` as one of its :t:`[supertrait]s`, derive the closure signature from the parameters and return :t:`type` of the :std:`core::ops::FnOnce` :t:`bound` or :t:`supertrait`.
 
   * :dp:`fls_U46IXItEKMCB`
-    Otherwise, the closure signature remains undeduced. No outside type
-    information is provided and the parameter :t:`[type]s` and return :t:`type`
-    are subject to regular :t:`type inference`.
+    Otherwise, the closure signature remains undeduced. No outside type information is provided and the parameter :t:`[type]s` and return :t:`type` are subject to regular :t:`type inference`.
 
 * :dp:`fls_TAJ3JJwIeDbQ`
   Other :t:`[expression]s` are inferred by applying the typing rules specified
   in the section for that :t:`expression`.
 
 :dp:`fls_VrpaTruoBwtF`
-If an :t:`expression` is a :t:`diverging expression`, its :t:`type` is a new
-:t:`diverging type variable`.
+If an :t:`expression` is a :t:`diverging expression`, its :t:`type` is a new :t:`diverging type variable`.
 
 .. _fls_85vx1qfa061i:
 
@@ -3168,9 +3059,7 @@ The :t:`subtyping` requirements for :t:`[expression]s` are as follows:
   :t:`method`.
 
 * :dp:`fls_awJeqcAHn5O3`
-  An :t:`assignment expression` requires that the :t:`type` of its
-  :t:`value operand` is a :t:`subtype` of the :t:`type` of its
-  :t:`assignee operand`.
+  An :t:`assignment expression` requires that the :t:`type` of its :t:`value operand` is a :t:`subtype` of the :t:`type` of its :t:`assignee operand`.
 
 * :dp:`fls_AD1IXzsnlwyg`
   A :t:`type cast expression` requires that the :t:`type` of its :t:`operand` is

@@ -1216,8 +1216,7 @@ program flow to diverge from the normal :t:`evaluation` order.
 diverging type variable
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`diverging type variable` is a :t:`type variable` that can refer to any
-:t:`type` and originates from a :t:`diverging expression`.
+A :dt:`diverging type variable` is a :t:`type variable` that can refer to any :t:`type` and originates from a :t:`diverging expression`.
 
 division assignment
 ^^^^^^^^^^^^^^^^^^^
@@ -1861,8 +1860,7 @@ A :dt:`global path` is a :t:`path` that starts with :t:`namespace qualifier`
 global type variable
 ^^^^^^^^^^^^^^^^^^^^
 
-A :dt:`global type variable` is a :t:`type variable` that can refer to any
-:t:`type`.
+A :dt:`global type variable` is a :t:`type variable` that can refer to any :t:`type`.
 
 greater-than expression
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -4582,11 +4580,7 @@ A :dt:`trait type` is either an :t:`impl trait type` or a
 transparent representation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-:dt:`Transparent representation` is a :t:`type representation` that applies
-only to an :t:`enum type` with a single :t:`enum variant` or a :t:`struct type`
-where the :t:`struct type` or :t:`enum variant` has a single :t:`field` of
-non-zero :t:`size` and any number of :t:`[field]s` of :t:`size` zero and
-:t:`alignment` one.
+:dt:`Transparent representation` is a :t:`type representation` that applies only to an :t:`enum type` with a single :t:`enum variant` or a :t:`struct type` where the :t:`struct type` or :t:`enum variant` has a single :t:`field` of non-zero :t:`size` and any number of :t:`[field]s` of :t:`size` zero and :t:`alignment` one.
 
 trivial predicate
 ^^^^^^^^^^^^^^^^^
