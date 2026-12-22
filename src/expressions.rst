@@ -1125,16 +1125,16 @@ An :t:`error propagation expression` shall appear within a :t:`control flow
 boundary`.
 
 :dp:`fls_ab4vhq4nwn7f`
-The :t:`type` of an :t:`error propagation expression` is :t:`associated type` :std:`core::ops::Try::Output`.
+The :t:`type` of an :t:`error propagation expression` is the target :t:`type` of the :t:`least upper bound coercion` of the early-return :t:`never type` branch followed by :t:`associated type` :std:`core::ops::Try::Output` (see :p:`fls_r4pr2joa4z70`).
 
 :dp:`fls_z4zikxy2b1em`
 The :t:`value` of an :t:`error propagation expression` is determined as follows:
 
 * :dp:`fls_a09614kgsspt`
-  If the :t:`evaluation` of the :t:`error propagation expression` executed :std:`core::ops::Try::branch`, then the :t:`value` is the :t:`value` of the :std:`core::ops::ControlFlow::Continue` variant.
+  If :std:`core::ops::Try::branch` returns the :std:`core::ops::ControlFlow::Continue` :t:`enum variant`, then the :t:`value` is the :t:`value` contained in that :std:`core::ops::ControlFlow::Continue` :t:`enum variant`.
 
 * :dp:`fls_8df018q7y6g`
-  Otherwise control flow is returned to the end of the enclosing :t:`control flow boundary`.
+  Otherwise, if :std:`core::ops::Try::branch` returns the :std:`core::ops::ControlFlow::Break` :t:`enum variant`, then the :t:`value` produced by :std:`core::ops::FromResidual::from_residual` is returned to the enclosing :t:`control flow boundary`.
 
 .. rubric:: Dynamic Semantics
 
@@ -1146,16 +1146,16 @@ The :t:`evaluation` of an :t:`error propagation expression` of the form
    expression?
 
 :dp:`fls_1nnhjcgy8kdh`
-is equivalent to the :t:`evaluation` the following :t:`expression`:
+is equivalent to the :t:`evaluation` of the following :t:`expression`:
 
 .. code-block:: rust
 
    match core::ops::Try::branch(expression) {
+       core::ops::ControlFlow::Break(value) =>
+           return core::ops::FromResidual::from_residual(value),
+
        core::ops::ControlFlow::Continue(value) =>
            value,
-
-       core::ops::ControlFlow::Break(value) =>
-           core::ops::FromResidual::from_residual(value),
    }
 
 .. rubric:: Examples
@@ -1344,7 +1344,7 @@ from two :t:`[operand]s` using arithmetic.
 An :t:`addition expression` is an :t:`arithmetic expression` that uses addition.
 
 :dp:`fls_8imzo7agyx0k`
-The :t:`type` of the :t:`left operand` of an :t:`addition expression` shall implement the :std:`core::ops::Add` :t:`trait` with the :t:`type` of the :t:`right operand` as the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of an :t:`addition expression` shall implement the :std:`core::ops::Add` :t:`trait` with the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, as the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_vk17mfv47wk9`
 The :t:`type` of an :t:`addition expression` is :t:`associated type`
@@ -1358,7 +1358,7 @@ The :t:`value` of an :t:`addition expression` is the result of
 A :t:`division expression` is an :t:`arithmetic expression` that uses division.
 
 :dp:`fls_f1puss9t4btz`
-The :t:`type` of the :t:`left operand` of a :t:`division expression` shall implement the :std:`core::ops::Div` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`division expression` shall implement the :std:`core::ops::Div` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_5rdrkvspw57z`
 The :t:`type` of a :t:`division expression` is :t:`associated type`
@@ -1373,7 +1373,7 @@ A :t:`multiplication expression` is an :t:`arithmetic expression` that uses
 multiplication.
 
 :dp:`fls_hrml95g2txcj`
-The :t:`type` of the :t:`left operand` of a :t:`multiplication expression` shall implement the :std:`core::ops::Mul` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`multiplication expression` shall implement the :std:`core::ops::Mul` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_ittf4yggk7do`
 The :t:`type` of a :t:`multiplication expression` is :t:`associated type`
@@ -1388,7 +1388,7 @@ A :t:`remainder expression` is an :t:`arithmetic expression` that uses remainder
 division.
 
 :dp:`fls_8fbhreyynhid`
-The :t:`type` of the :t:`left operand` of a :t:`remainder expression` shall implement the :std:`core::ops::Rem` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`remainder expression` shall implement the :std:`core::ops::Rem` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_u3jwnrqun5kl`
 The :t:`type` of a :t:`remainder expression` is :t:`associated type`
@@ -1403,7 +1403,7 @@ A :t:`subtraction expression` is an :t:`arithmetic expression` that uses
 subtraction.
 
 :dp:`fls_fjcv1nm8tlgf`
-The :t:`type` of the :t:`left operand` of a :t:`subtraction expression` shall implement the :std:`core::ops::Sub` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`subtraction expression` shall implement the :std:`core::ops::Sub` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_9x2i1zlsm364`
 The :t:`type` of a :t:`subtraction expression` is :t:`associated type`
@@ -1591,7 +1591,7 @@ A :t:`bit expression` is an :t:`expression` that computes a :t:`value` from two
 A :t:`bit and expression` is a :t:`bit expression` that uses bit and arithmetic.
 
 :dp:`fls_cmowpfrcelke`
-The :t:`type` of the :t:`left operand` of a :t:`bit and expression` shall implement the :std:`core::ops::BitAnd` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`bit and expression` shall implement the :std:`core::ops::BitAnd` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_kchprk9z6xun`
 The :t:`type` of a :t:`bit and expression` is :t:`associated type`
@@ -1605,7 +1605,7 @@ The :t:`value` of a :t:`bit and expression` is the result of
 A :t:`bit or expression` is a :t:`bit expression` that uses bit or arithmetic.
 
 :dp:`fls_oo2ynd8e1ys6`
-The :t:`type` of the :t:`left operand` of a :t:`bit or expression` shall implement the :std:`core::ops::BitOr` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`bit or expression` shall implement the :std:`core::ops::BitOr` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_s6hkt5fg598y`
 The :t:`type` of a :t:`bit or expression` is :t:`associated type`
@@ -1620,7 +1620,7 @@ A :t:`bit xor expression` is a :t:`bit expression` that uses bit exclusive or
 arithmetic.
 
 :dp:`fls_fnywefl9nty2`
-The :t:`type` of the :t:`left operand` of a :t:`bit xor expression` shall implement the :std:`core::ops::BitXor` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`bit xor expression` shall implement the :std:`core::ops::BitXor` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_4f24nyx0ix0j`
 The :t:`type` of a :t:`bit xor expression` is :t:`associated type`
@@ -1635,7 +1635,7 @@ A :t:`shift left expression` is a :t:`bit expression` that uses bit shift left
 arithmetic.
 
 :dp:`fls_1f4pc612f2a8`
-The :t:`type` of the :t:`left operand` of a :t:`shift left expression` shall implement the :std:`core::ops::Shl` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`shift left expression` shall implement the :std:`core::ops::Shl` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_8trozue35xe4`
 The :t:`type` of a :t:`shift left expression` is :t:`associated type`
@@ -1650,7 +1650,7 @@ A :t:`shift right expression` is a :t:`bit expression` that uses bit shift right
 arithmetic.
 
 :dp:`fls_onutb0b9p9zj`
-The :t:`type` of the :t:`left operand` of a :t:`shift right expression` shall implement the :std:`core::ops::Shr` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`shift right expression` shall implement the :std:`core::ops::Shr` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_yq8rtwfp3nv0`
 The :t:`type` of a :t:`shift right expression` is :t:`associated type`
@@ -1796,7 +1796,7 @@ A :t:`comparison expression` is an :t:`expression` that compares the
 :t:`[value]s` of two :t:`[operand]s`.
 
 :dp:`fls_asfrqemqviad`
-A :t:`comparison expression` implicitly takes :t:`[shared borrow]s` of its :t:`[operand]s`.
+A :t:`comparison expression` implicitly takes :t:`[shared borrow]s` of its :t:`[operand]s`, after any applicable :t:`type coercion` of its :t:`right operand`.
 
 :dp:`fls_9s4re3ujnfis`
 The :t:`type` of a :t:`comparison expression` is :t:`type` :c:`bool`.
@@ -1805,7 +1805,7 @@ The :t:`type` of a :t:`comparison expression` is :t:`type` :c:`bool`.
 An :t:`equals expression` is a :t:`comparison expression` that tests equality.
 
 :dp:`fls_8echqk9po1cf`
-The :t:`type` of the :t:`left operand` of an :t:`equals expression` shall implement the :std:`core::cmp::PartialEq` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of an :t:`equals expression` shall implement the :std:`core::cmp::PartialEq` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_d62qfloqk2ub`
 The :t:`value` of an :t:`equals expression` is the result of
@@ -1816,7 +1816,7 @@ A :t:`greater-than expression` is a :t:`comparison expression` that tests for a
 greater-than relationship.
 
 :dp:`fls_x2s6ydvj5zyd`
-The :t:`type` of the :t:`left operand` of a :t:`greater-than expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`greater-than expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_pso38dowbk91`
 The :t:`value` of a :t:`greater-than expression` is the result of
@@ -1827,7 +1827,7 @@ A :t:`greater-than-or-equals expression` is a :t:`comparison expression` that
 tests for a greater-than-or-equals relationship.
 
 :dp:`fls_hholzcbp5u3n`
-The :t:`type` of the :t:`left operand` of a :t:`greater-than-or-equals expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`greater-than-or-equals expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_wytygse41vzm`
 The :t:`value` of a :t:`greater-than-or-equals expression` is the result of
@@ -1838,7 +1838,7 @@ A :t:`less-than expression` is a :t:`comparison expression` that tests for a
 less-than relationship.
 
 :dp:`fls_ynibdcke3etb`
-The :t:`type` of the :t:`left operand` of a :t:`less-than expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`less-than expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_xmtxkit3qpw7`
 The :t:`value` of a :t:`less-than expression` is the result of
@@ -1849,7 +1849,7 @@ A :t:`less-than-or-equals expression` is a :t:`comparison expression` that tests
 for a less-than-or-equals relationship.
 
 :dp:`fls_6dgfieyxdan0`
-The :t:`type` of the :t:`left operand` of a :t:`less-than-or-equals expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`less-than-or-equals expression` shall implement the :std:`core::cmp::PartialOrd` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_7pfsqby2saag`
 The :t:`value` of a :t:`less-than-or-equals expression` is the result of
@@ -1860,7 +1860,7 @@ A :t:`not-equals expression` is a :t:`comparison expression` that tests for
 inequality.
 
 :dp:`fls_qzo1torhv5i3`
-The :t:`type` of the :t:`left operand` of a :t:`not-equals expression` shall implement the :std:`core::cmp::PartialEq` :t:`trait` where the :t:`type` of the :t:`right operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`left operand` of a :t:`not-equals expression` shall implement the :std:`core::cmp::PartialEq` :t:`trait` where the :t:`type` of the :t:`right operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_kodwkh58hmdv`
 The :t:`value` of a :t:`not-equals expression` is the result of
@@ -1987,7 +1987,7 @@ A :t:`lazy or expression` is a :t:`lazy boolean expression` that uses short
 circuit or arithmetic.
 
 :dp:`fls_u0gwo0s2l0tn`
-The :t:`[type]s` of the :t:`[operand]s` of a :t:`lazy boolean expression` shall be :t:`type` :c:`bool`.
+The :t:`[type]s` of the :t:`[operand]s` of a :t:`lazy boolean expression`, after any applicable :t:`never type adjustment`, shall be :t:`type` :c:`bool`.
 
 :dp:`fls_zas0lizgq2hn`
 The :t:`type` of a :t:`lazy boolean expression` is :t:`type` :c:`bool`.
@@ -2139,7 +2139,7 @@ A :t:`type cast expression` with the following characteristics performs a
   truncated.
 
 :dp:`fls_3ww5gbk9w4ys`
-A :t:`cast` is legal when it either performs :t:`type coercion` or is a :t:`specialized cast`.
+A :t:`cast` is legal when its :t:`target type` is a :t:`fixed sized type` and it either performs :t:`type coercion` or is a :t:`specialized cast`.
 
 :dp:`fls_hhxawo12cndy`
 The :t:`type` of a :t:`type cast expression` is the :t:`target type`.
@@ -2529,34 +2529,34 @@ The :t:`type` of a :t:`compound assignment` is the :t:`unit type`.
 The :t:`value` of a :t:`compound assignment` is the :t:`unit value`.
 
 :dp:`fls_657knnsobdyu`
-The :t:`type` of the :t:`assigned operand` of an :t:`addition assignment` shall implement the :std:`core::ops::AddAssign` trait where the type of the right operand is the trait implementation type parameter.
+The :t:`type` of the :t:`assigned operand` of an :t:`addition assignment` shall implement the :std:`core::ops::AddAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_m942dwwmr2cl`
-The :t:`type` of the :t:`assigned operand` of a :t:`bit and assignment` shall implement the :std:`core::ops::BitAndAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`bit and assignment` shall implement the :std:`core::ops::BitAndAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_np33oqrz33mp`
-The :t:`type` of the :t:`assigned operand` of a :t:`bit or assignment` shall implement the :std:`core::ops::BitOrAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`bit or assignment` shall implement the :std:`core::ops::BitOrAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_atdpr8be2o2r`
-The :t:`type` of the :t:`assigned operand` of a :t:`bit xor assignment` shall implement the :std:`core::ops::BitXorAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`bit xor assignment` shall implement the :std:`core::ops::BitXorAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_fbgwb3pdfgz`
-The :t:`type` of the :t:`assigned operand` of a :t:`division assignment` shall implement the :std:`core::ops::DivAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`division assignment` shall implement the :std:`core::ops::DivAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_8tbxq95x06yt`
-The :t:`type` of the :t:`assigned operand` of a :t:`multiplication assignment` shall implement the :std:`core::ops::MulAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`multiplication assignment` shall implement the :std:`core::ops::MulAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_9oy9zo3x3fy3`
-The :t:`type` of the :t:`assigned operand` of a :t:`remainder assignment` shall implement the :std:`core::ops::RemAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`remainder assignment` shall implement the :std:`core::ops::RemAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_pdgj2xekdead`
-The :t:`type` of the :t:`assigned operand` of a :t:`shift left assignment` shall implement the :std:`core::ops::ShlAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`shift left assignment` shall implement the :std:`core::ops::ShlAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_4uoi6k8r7mvc`
-The :t:`type` of the :t:`assigned operand` of a :t:`shift right assignment` shall implement the :std:`core::ops::ShrAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`shift right assignment` shall implement the :std:`core::ops::ShrAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 :dp:`fls_fjaz4m90cagr`
-The :t:`type` of the :t:`assigned operand` of a :t:`subtraction assignment` shall implement the :std:`core::ops::SubAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand` is the :t:`trait implementation` :t:`type parameter`.
+The :t:`type` of the :t:`assigned operand` of a :t:`subtraction assignment` shall implement the :std:`core::ops::SubAssign` :t:`trait` where the :t:`type` of the :t:`modifying operand`, after any applicable :t:`type coercion`, is the :t:`trait implementation` :t:`type parameter`.
 
 .. rubric:: Dynamic Semantics
 
@@ -2774,7 +2774,7 @@ or an :t:`array type`.
 The :t:`size operand` shall be a :t:`constant expression`.
 
 :dp:`fls_by21pey7k423`
-The :t:`[type]s` of the :t:`[operand]s` of an :t:`array element constructor` shall be :t:`unifiable`.
+The :t:`[type]s` of the :t:`[operand]s` of an :t:`array element constructor`, after any applicable :t:`least upper bound coercion`, shall be :t:`unifiable`.
 
 :dp:`fls_x2xu2pynxy1u`
 If the :t:`size operand` is greater than one, then the :t:`type` of the
@@ -2783,7 +2783,7 @@ or the :t:`repeat operand` shall be a :t:`path expression` resolving to a
 :t:`constant`.
 
 :dp:`fls_qplsh3pdqitq`
-The :t:`type` of the :t:`size operand` shall be :t:`type` :c:`usize`.
+The :t:`type` of the :t:`size operand`, after any applicable :t:`type coercion`, shall be :t:`type` :c:`usize`.
 
 :dp:`fls_wmsekin1gd2y`
 The :t:`type` of an :t:`array expression` is ``[T; N]``, where ``T`` is the
@@ -2882,14 +2882,14 @@ An :t:`index expression` is a :t:`constant expression` if the
 :t:`indexing operand` and :t:`indexed operand` are :t:`[constant expression]s`.
 
 :dp:`fls_u9sl7h4i8hqu`
-The :t:`type` of the :t:`indexing operand` is the :t:`generic parameter` of the :std:`core::ops::Index` :t:`implementation` of the :t:`type` of the :t:`indexed operand`.
+For an :t:`index expression` other than built-in scalar :c:`usize` indexing of an :t:`array type` or :t:`slice type` (see :p:`fls_t0mitje0id9c`), the :t:`type` of the :t:`indexing operand`, after any applicable :t:`type coercion` (see :p:`fls_t0mitje0id9c`), is the :t:`generic parameter` of the :std:`core::ops::Index` :t:`implementation` (and :std:`core::ops::IndexMut` :t:`implementation`, when conversion to :std:`core::ops::IndexMut` succeeds for a mutable-use context per :p:`fls_t0mitje0id9c`) of the receiver :t:`type` selected after any applicable :t:`dereference` :t:`method resolution` steps on the :t:`indexed operand`.
 
 :dp:`fls_98qeczwv7fmy`
 If the :t:`indexed operand` is evaluated in a :t:`value expression context`,
 then
 
 * :dp:`fls_sb2b8gszzaxq`
-  The :t:`type` of the :t:`indexed operand` shall implement the :std:`core::ops::Index` :t:`trait`.
+  The receiver :t:`type` selected after any applicable :t:`dereference` :t:`method resolution` steps on the :t:`indexed operand` shall implement the :std:`core::ops::Index` :t:`trait`.
 
 * :dp:`fls_issaykiuha75`
   The :t:`type` of the :t:`index expression` is ``&T``, where ``T`` is
@@ -2900,7 +2900,7 @@ If the :t:`indexed operand` is :t:`mutable` and the :t:`index expression` is
 evaluated in a :t:`mutable place expression context`, then
 
 * :dp:`fls_ld7lbvqms5i6`
-  The :t:`type` of the :t:`indexed operand` shall implement the :std:`core::ops::IndexMut` :t:`trait`.
+  For an overloaded :t:`index expression` (other than built-in scalar :c:`usize` indexing of an :t:`array type` or :t:`slice type`, which uses ordinary place mutability and :t:`capture mode` rules per :p:`fls_t0mitje0id9c`), the receiver :t:`type` selected after any applicable :t:`dereference` :t:`method resolution` steps on the :t:`indexed operand` shall implement the :std:`core::ops::IndexMut` :t:`trait` when control flow for place and borrow checking reaches the indexed access and mutable access to the indexed :t:`place` is required (subject to the attempted :std:`core::ops::IndexMut` conversion rules in :p:`fls_t0mitje0id9c`, including propagation through enclosing projections, built-in indexing, :t:`[dereference expression]s` of :t:`[raw pointer type]s`, and implicit mutable reborrow :t:`[type coercion]s` to a :t:`mutable reference type`).
 
 * :dp:`fls_nw705fpon79b`
   The :t:`type` of the :t:`index expression` is ``&mut T``, where ``T`` is
@@ -2965,7 +2965,7 @@ A :t:`tuple initializer` is an :t:`operand` that provides the :t:`value` of a
 :t:`tuple field` in a :t:`tuple expression`.
 
 :dp:`fls_ljz3sxmfzflm`
-The :t:`type` of a :t:`tuple expression` is ``(T1, T2, ..., TN)``, where ``T1`` is the :t:`type` of the first :t:`tuple initializer`, ``T2`` is the :t:`type` of the second :t:`tuple initializer`, and ``TN`` is the :t:`type` of the ``N``-th :t:`tuple initializer`.
+The :t:`type` of a :t:`tuple expression` is ``(T1, T2, ..., TN)``, where ``T1`` is the :t:`type` of the first :t:`tuple initializer`, ``T2`` is the :t:`type` of the second :t:`tuple initializer`, and ``TN`` is the :t:`type` of the ``N``-th :t:`tuple initializer`, each after any applicable :t:`type coercion`.
 
 :dp:`fls_k2aznqo9j49p`
 The :t:`value` of a :t:`tuple expression` is ``(V1, V2, ..., VN)``, where ``V1``
@@ -3042,7 +3042,7 @@ a :t:`struct value` to be used as a base for
 construction in a :t:`struct expression`.
 
 :dp:`fls_gfu267bpl9ql`
-The :t:`type` of a :t:`base initializer` is the :t:`type` of its :t:`operand`. The :t:`type` of a :t:`base initializer` shall be the same as the :t:`type` of the :t:`constructee`.
+The :t:`type` of a :t:`base initializer` is the :t:`type` of its :t:`operand`. The :t:`type` of a :t:`base initializer`, after any applicable :t:`type coercion`, shall be :t:`unifiable` with the :t:`type` of the :t:`constructee`.
 
 :dp:`fls_ph7fsphbpbv4`
 An :t:`indexed initializer` is a :t:`construct` that specifies the index and
@@ -3055,7 +3055,7 @@ position of a :t:`field` in the :t:`constructee`. Such an
 :t:`indexed initializer` is a :dt:`matched indexed initializer`.
 
 :dp:`fls_dfajs3xaxbv`
-The :t:`type` of the :t:`operand` of an :t:`indexed initializer` and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
+The :t:`type` of the :t:`operand` of an :t:`indexed initializer`, after any applicable :t:`type coercion`, and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
 
 :dp:`fls_e5b9n910z1cp`
 The :t:`value` of an :t:`indexed initializer` is the :t:`value` of its
@@ -3071,7 +3071,7 @@ its :t:`identifier` and the :t:`name` of the :t:`field` are the same. Such a
 :t:`named initializer` is a :dt:`matched named initializer`.
 
 :dp:`fls_b60omrhc7t73`
-The :t:`type` of a :t:`named initializer` and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
+The :t:`type` of a :t:`named initializer`, after any applicable :t:`type coercion`, and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
 
 :dp:`fls_z3gj1v6g605r`
 The :t:`value` of a :t:`named initializer` is the :t:`value` of its
@@ -3092,7 +3092,7 @@ when its :t:`identifier` and the :t:`name` of the :t:`field` are the same. Such
 a :t:`shorthand initializer` is a :dt:`matched shorthand initializer`.
 
 :dp:`fls_2dajkhq58cdp`
-The :t:`type` of a :t:`shorthand initializer` and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
+The :t:`type` of a :t:`shorthand initializer`, after any applicable :t:`type coercion`, and the :t:`type` of the matched :t:`field` shall be :t:`unifiable`.
 
 :dp:`fls_9s4znhi0u3ys`
 The :t:`value` of a :t:`shorthand initializer` is the :t:`value` its
@@ -3455,7 +3455,7 @@ An :t:`argument operand` matches a :t:`function parameter` or :t:`field` of the
 :t:`argument operand` is a :dt:`matched argument operand`.
 
 :dp:`fls_Gr1ixJ9vFjUm`
-The :t:`type` of a :t:`matched argument operand` and the :t:`type` of the corresponding :t:`function parameter` or :t:`field` shall be :t:`unifiable`.
+The :t:`type` of a :t:`matched argument operand`, after any applicable :t:`type coercion`, and the :t:`type` of the corresponding :t:`function parameter` or :t:`field` shall be :t:`unifiable`.
 
 :dp:`fls_jTMQa6AJSMpE`
 The number of :t:`[argument operand]s` shall be equal to the number of
@@ -3606,7 +3606,7 @@ The :t:`return type` of a :t:`closure type` is determined as follows:
   If the :t:`closure expression` specifies a :s:`ClosureBodyWithReturnType`, then the :t:`return type` is the specified :s:`ReturnTypeWithoutBounds`.
 
 * :dp:`fls_wLVeE6cNG8oa`
-  Otherwise the :t:`return type` is the :t:`type` of the :t:`closure body`.
+  Otherwise the :t:`return type` is the :t:`type` determined from the :t:`closure body` and any associated :t:`[return expression]s`, after any applicable :t:`type coercion`.
 
 :dp:`fls_DSy7bPKGzyov`
 The :t:`return type` of an :t:`async closure type` is an :t:`anonymous return type` with a :std:`core::future::Future` :t:`trait bound` and a :t:`binding argument` for the ``Output`` :t:`associated type alias` with the actual :t:`return type` of the corresponding :t:`closure type`.
@@ -3829,7 +3829,7 @@ An :t:`infinite loop expression` :t:`diverges <diverging expression>` when its :
 The :t:`type` of an :t:`infinite loop expression` is determined as follows:
 
 * :dp:`fls_wf11yp1jwf53`
-  If the :t:`infinite loop expression` contains at least one associated :t:`break expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s`.
+  If the :t:`infinite loop expression` contains at least one associated :t:`break expression`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`[break type]s` of all associated :t:`[break expression]s`.
 
 * :dp:`fls_rpedapxnv8w3`
   Otherwise the :t:`type` is the :t:`never type`.
@@ -3889,10 +3889,10 @@ A :t:`labeled block expression` :t:`diverges <diverging expression>` when all re
 The :t:`type` of a :t:`labeled block expression` is determined as follows:
 
 * :dp:`fls_ltEygvWDtHXE`
-  If the :t:`labeled block expression` contains at least one associated :t:`break expression` and has a :t:`tail expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s` and the :t:`type` of the :t:`tail expression`.
+  If the :t:`labeled block expression` contains at least one associated :t:`break expression` and has a :t:`tail expression`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`[break type]s` of all associated :t:`[break expression]s` and the :t:`type` of the :t:`tail expression`.
 
 * :dp:`fls_97v4fnekrRXI`
-  Otherwise, if the :t:`labeled block expression` contains at least one associated :t:`break expression`, then the :t:`type` is the :t:`unified type` of the :t:`[break type]s` of all associated :t:`[break expression]s`.
+  Otherwise, if the :t:`labeled block expression` contains at least one associated :t:`break expression`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`[break type]s` of all associated :t:`[break expression]s`, together with the :t:`unit type` if the :t:`loop body` does not :t:`diverge <diverging expression>`.
 
 * :dp:`fls_3iKrQQ84trDV`
   Otherwise, if the :t:`labeled block expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
@@ -3955,7 +3955,7 @@ An :t:`iteration expression` is an :t:`expression` that provides the criterion
 of a :t:`while loop expression`.
 
 :dp:`fls_d7ofrq3777kq`
-The :t:`type` of an :t:`iteration expression` shall be :t:`type` :c:`bool`.
+The :t:`type` of an :t:`iteration expression`, after any applicable :t:`never type adjustment`, shall be :t:`type` :c:`bool`.
 
 :dp:`fls_P8iyTN6KZCVA`
 The :t:`type` of a :t:`while loop expression` is the :t:`unit type`.
@@ -4011,7 +4011,7 @@ evaluate its :t:`loop body` as long as its :t:`subject let expression` yields
 a :t:`value` that can be matched against its :t:`pattern`.
 
 :dp:`fls_bC60ZSC9yUOI`
-The :t:`expected type` of the :t:`pattern` is the :t:`type` of the :t:`subject let expression`.
+The :t:`expected type` of the :t:`pattern` is the :t:`type` of the :t:`subject let expression`, after any applicable :t:`never type adjustment`.
 
 :dp:`fls_gTfSLePwHTES`
 The :t:`type` of a :t:`while let loop expression` is the :t:`unit type`.
@@ -4281,7 +4281,7 @@ A :t:`range expression high bound` is an :t:`operand` that specifies the end of
 a range.
 
 :dp:`fls_9pl4629t54yq`
-If a :t:`range expression` has two :t:`[operand]s`, then the :t:`[type]s` of the :t:`[operand]s` shall be :t:`unifiable`.
+Each present :t:`operand` of a :t:`range expression` is checked as the corresponding :t:`field` or :t:`argument operand` of the constructed range :t:`type` with a single common bound :t:`type`; if a :t:`range expression` has two :t:`[operand]s`, their :t:`[type]s`, after any applicable :t:`type coercion` to that common bound :t:`type`, shall be :t:`unifiable`.
 
 :dp:`fls_xaumwogwbv3g`
 A :t:`range-from expression` is a :t:`range expression` that specifies an
@@ -4403,7 +4403,7 @@ An :t:`else expression` is an :t:`expression` that represents either a
 An :t:`if expression` :t:`diverges <diverging expression>` when either its :t:`subject expression` :t:`diverges <diverging expression>`, or when both its :t:`block expression` and its :t:`else expression` :t:`diverge <diverging expression>`.
 
 :dp:`fls_r7gzxo16esri`
-The :t:`type` of the :t:`subject expression` of an :t:`if expression` shall be :t:`type` :c:`bool`.
+The :t:`type` of the :t:`subject expression` of an :t:`if expression`, after any applicable :t:`never type adjustment`, shall be :t:`type` :c:`bool`.
 
 :dp:`fls_1e8qer6bh2f3`
 The :t:`type` of an :t:`else expression` is the :t:`type` of its
@@ -4417,7 +4417,7 @@ The :t:`value` of an :t:`else expression` is the :t:`value` of its
 The :t:`type` of an :t:`if expression` is determined as follows:
 
 * :dp:`fls_K2joRfYeH1wJ`
-  If the :t:`if expression` has an :t:`else expression`, then the :t:`type` is the :t:`unified type` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
+  If the :t:`if expression` has an :t:`else expression`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
 
 * :dp:`fls_LivxyLCucf8D`
   Otherwise, if the :t:`if expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
@@ -4435,7 +4435,7 @@ The :t:`value` of an :t:`if expression` is determined as follows:
   Otherwise the :t:`value` is the the :t:`value` of its :t:`block expression`.
 
 :dp:`fls_mpq7gicosgkt`
-The :t:`type` of an :t:`if expression` and the :t:`type` of an :t:`else expression` shall be :t:`unifiable`.
+If an :t:`if expression` has an :t:`else expression`, then the :t:`type` of its :t:`block expression` and the :t:`type` of its :t:`else expression`, after any applicable :t:`least upper bound coercion`, shall be :t:`unifiable`.
 
 .. rubric:: Dynamic Semantics
 
@@ -4493,7 +4493,7 @@ An :t:`if let expression` is an :t:`expression` that evaluates either a
 :t:`pattern` can be matched against its :t:`subject let expression`.
 
 :dp:`fls_okVOYzTT6fBK`
-The :t:`expected type` of the :t:`pattern` is the :t:`type` of the :t:`subject let expression`.
+The :t:`expected type` of the :t:`pattern` is the :t:`type` of the :t:`subject let expression`, after any applicable :t:`never type adjustment`.
 
 :dp:`fls_SfojNT2eCFie`
 An :t:`if let expression` :t:`diverges <diverging expression>` when either its :t:`subject let expression` :t:`diverges <diverging expression>`, or when both its :t:`block expression` and its :t:`else expression` :t:`diverge <diverging expression>`.
@@ -4502,7 +4502,7 @@ An :t:`if let expression` :t:`diverges <diverging expression>` when either its :
 The :t:`type` of an :t:`if let expression` is determined as follows:
 
 * :dp:`fls_Qnfsm4lntYL0`
-  If the :t:`if let expression` has an :t:`else expression`, then the :t:`type` is the :t:`unified type` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
+  If the :t:`if let expression` has an :t:`else expression`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`block expression` :t:`type` and the :t:`else expression` :t:`type`.
 
 * :dp:`fls_u6Ke3BGdrpvc`
   Otherwise, if the :t:`if let expression` :t:`diverges <diverging expression>`, then the :t:`type` is the :t:`never type`.
@@ -4520,7 +4520,7 @@ The :t:`value` of an :t:`if let expression` is determined as follows:
   Otherwise the :t:`value` is the the :t:`value` of its :t:`block expression`.
 
 :dp:`fls_lEr4iqwdBcbA`
-The :t:`type` of an :t:`if let expression` and the :t:`type` of an :t:`else expression` shall be :t:`unifiable`.
+If an :t:`if let expression` has an :t:`else expression`, then the :t:`type` of its :t:`block expression` and the :t:`type` of its :t:`else expression`, after any applicable :t:`least upper bound coercion`, shall be :t:`unifiable`.
 
 .. rubric:: Dynamic Semantics
 
@@ -4659,7 +4659,7 @@ A :t:`match arm matcher` is a :t:`construct` that consists of a :t:`pattern` and
 a :t:`match arm guard`.
 
 :dp:`fls_zJQ4LecT1HYd`
-The :t:`expected type` of the :t:`pattern` of the :t:`match arm matcher` is the :t:`type` of the :t:`subject expression`.
+The :t:`expected type` of the :t:`pattern` of the :t:`match arm matcher` is the :t:`type` of the :t:`subject expression`, after any applicable :t:`never type adjustment`.
 
 :dp:`fls_8wjdichfxp0y`
 A :t:`match arm body` is the :t:`operand` of a :t:`match arm`.
@@ -4698,19 +4698,19 @@ A :t:`match arm guard scrutinee` is the :t:`expression` of a
 :t:`immutable` in the :t:`match arm guard`.
 
 :dp:`fls_knv1affr2o8t`
-The :t:`type` of the :t:`subject expression` and the :t:`[type]s` of all :t:`[pattern]s` of all :t:`[match arm matcher]s` shall be :t:`unifiable`.
+The :t:`type` of the :t:`subject expression`, after any applicable :t:`never type adjustment`, and the :t:`[type]s` of all :t:`[pattern]s` of all :t:`[match arm matcher]s` shall be :t:`unifiable`.
 
 :dp:`fls_bzhz5wjd90ii`
-The :t:`type` of a :t:`match arm guard operand` shall be :t:`type` :c:`bool`.
+The :t:`type` of a :t:`match arm guard operand`, after any applicable :t:`never type adjustment`, shall be :t:`type` :c:`bool`.
 
 :dp:`fls_kM6dZv3PaNqT`
-The :t:`type` of a :t:`match arm guard condition operand` shall be :t:`type` :c:`bool`.
+The :t:`type` of a :t:`match arm guard condition operand`, after any applicable :t:`never type adjustment`, shall be :t:`type` :c:`bool`.
 
 :dp:`fls_Lc8EwS5rYpBn`
-The :t:`expected type` of the :t:`pattern` of a :t:`match arm guard let pattern` is the :t:`type` of its :t:`match arm guard scrutinee`.
+The :t:`expected type` of the :t:`pattern` of a :t:`match arm guard let pattern` is the :t:`type` of its :t:`match arm guard scrutinee`, after any applicable :t:`never type adjustment`.
 
 :dp:`fls_17ag0wzdbxv6`
-The :t:`[type]s` of all :t:`match arm bodies <match arm body>` shall be :t:`unifiable`.
+The :t:`[type]s` of all :t:`match arm bodies <match arm body>`, after any applicable :t:`least upper bound coercion`, shall be :t:`unifiable`.
 
 :dp:`fls_mA5mvtuim3WZ`
 A :t:`match expression` :t:`diverges <diverging expression>` when either its :t:`subject expression` :t:`diverges <diverging expression>`, the :t:`[operand]s` of all :t:`[match arm]s` :t:`diverge <diverging expression>`, or the :t:`match expression` lacks :t:`[match arm]s`.
@@ -4719,7 +4719,7 @@ A :t:`match expression` :t:`diverges <diverging expression>` when either its :t:
 The :t:`type` of a :t:`match expression` is determined as follows:
 
 * :dp:`fls_dFnjLIUxMlRH`
-  If the :t:`match expression` has at least one :t:`match arm`, then the :t:`type` is the :t:`unified type` of the :t:`[type]s` of the :t:`[operand]s` of all :t:`[match arm]s`.
+  If the :t:`match expression` has at least one :t:`match arm`, then the :t:`type` is the target :t:`type` of the :t:`least upper bound coercion` of the :t:`[type]s` of the :t:`[operand]s` of all :t:`[match arm]s`.
 
 * :dp:`fls_5yr1g1IDbvjT`
   Otherwise the :t:`type` is the :t:`never type`.
@@ -4733,7 +4733,7 @@ A :t:`match arm` is selected when its :t:`pattern` matches the
 :t:`Match arm` selection happens in declarative order.
 
 :dp:`fls_e02um1gb89d0`
-The :t:`[pattern]s` of all :t:`[match arm]s` without a :t:`match arm guard` taken together shall exhaustively match the :t:`[subject expression]'s` :t:`type`.
+The :t:`[pattern]s` of all :t:`[match arm]s` without a :t:`match arm guard` taken together shall exhaustively match the :t:`[subject expression]'s` :t:`type`, after any applicable :t:`never type adjustment` (or the unadjusted :t:`type` of the :t:`subject expression` when the :t:`match expression` has no :t:`[match arm]s`).
 
 :dp:`fls_4sh2yrslszvb`
 The :t:`value` of a :t:`match expression` is the :t:`value` of the :t:`operand`

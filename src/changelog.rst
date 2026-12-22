@@ -24,7 +24,192 @@ Language changes in Rust 1.100.0
 
 - `Stabilize never type <https://github.com/rust-lang/rust/pull/155499>`_
 
-  - TODO: Fill in when the wording stabilizes.
+  .. Stacking note (PR #741 coordination seam): when merging alongside PR #741,
+     merge PR #741's divergence IDs here. The 6 PR #741 expression-typing
+     paragraphs updated from `:t:`unified type`` to `:t:`least upper bound
+     coercion`` are fls_wf11yp1jwf53, fls_ltEygvWDtHXE, fls_97v4fnekrRXI,
+     fls_K2joRfYeH1wJ, fls_Qnfsm4lntYL0, and fls_dFnjLIUxMlRH; fls_97v4fnekrRXI
+     also adds the non-diverging tail-less unit fallthrough clause.
+
+  New glossary entries:
+
+  - :t:`never type adjustment`
+  - :t:`never type fallback`
+
+  Changed glossary entries:
+
+  - :t:`diverging type variable`
+  - :t:`global type variable`
+  - :t:`transparent representation`
+
+  New paragraphs:
+
+  - :p:`fls_6w6fmu4wd05a`
+  - :p:`fls_ccuk81cdjang`
+  - :p:`fls_4k4pvxtp0o12`
+  - :p:`fls_orilen3jnh5z`
+  - :p:`fls_l5c2hvfw4t7j`
+  - :p:`fls_bnq32vm1k8g7`
+  - :p:`fls_85leyki1sj76`
+  - :p:`fls_lvy8y0yywyh0`
+  - :p:`fls_qyetqsavkitq`
+  - :p:`fls_czw9s607yngw`
+  - :p:`fls_qatxsa2qotnc`
+  - :p:`fls_1avkqd9aihm2`
+  - :p:`fls_nqb89it2e5jf`
+  - :p:`fls_ze7tx7mk4yb6`
+  - :p:`fls_uvyirsj39de6`
+  - :p:`fls_wc1qtfvfekks`
+  - :p:`fls_yo4n1aagxb8c`
+  - :p:`fls_carowjsmtqcg`
+  - :p:`fls_orb859xukv0c`
+  - :p:`fls_jxzxnxcxrf2q`
+  - :p:`fls_xn07d9xcv98g`
+  - :p:`fls_n4r4if0juc7m`
+  - :p:`fls_xa9425ckwlta`
+  - :p:`fls_58wzn27p13dg`
+  - :p:`fls_unq5i4uc7cbd`
+  - :p:`fls_sitapfvw6kxk`
+  - :p:`fls_icvh0qj9lmpu`
+  - :p:`fls_54k7rylxbqlh`
+  - :p:`fls_t0mitje0id9c`
+  - :p:`fls_r4pr2joa4z70`
+  - :p:`fls_144cydtevzt5`
+
+  Changed paragraphs:
+
+  - :p:`fls_r8nqxry2dlww`
+  - :p:`fls_il9a1olqmu38`
+  - :p:`fls_pijczoq4k9ij`
+  - :p:`fls_ml4khttq3w5k`
+  - :p:`fls_9q2iqzbup8oy`
+  - :p:`fls_zhle0rb0vhpc`
+  - :p:`fls_45f57s1gmmh5`
+  - :p:`fls_hz012yus6b4g`
+  - :p:`fls_k907i6w83s2`
+  - :p:`fls_iu93vpyihrpj`
+  - :p:`fls_7sjkej5otxo`
+  - :p:`fls_gwhceoy0m3or`
+  - :p:`fls_hvkalvr4e2v0`
+  - :p:`fls_EoEbldkKBQW0`
+  - :p:`fls_16ZDp8PaKi5P`
+  - :p:`fls_hf0cfkrmt655`
+  - :p:`fls_w5pjcj9qmgbv`
+  - :p:`fls_bhzmble1itog`
+  - :p:`fls_apstt4elv2k7`
+  - :p:`fls_sp794uzfiofr`
+  - :p:`fls_n1kh3z8d4q8y`
+  - :p:`fls_2uv1r0gni1fk`
+  - :p:`fls_sf0c3fbx8z57`
+  - :p:`fls_da4w32rsrwxc`
+  - :p:`fls_yoreux8tn65x`
+  - :p:`fls_r11shke69uu6`
+  - :p:`fls_8kvme0u4u8r6`
+  - :p:`fls_iqtmhn8flws7`
+  - :p:`fls_sr8d5har4s03`
+  - :p:`fls_92pwnd1xbp5r`
+  - :p:`fls_bWHQIL4DSN4S`
+  - :p:`fls_ju4ypa5ysga0`
+  - :p:`fls_emcNJzl2tHSA`
+  - :p:`fls_P9uiamxA4HE3`
+  - :p:`fls_gDalJm1XS0mi`
+  - :p:`fls_bXQ63GYYDuMp`
+  - :p:`fls_9dSltJ6U98Fo`
+  - :p:`fls_aYJaZXcOVVyk`
+  - :p:`fls_X8kLC7JwiF0A`
+  - :p:`fls_ZFQhOxO3jpby`
+  - :p:`fls_l1G52a0qqEes`
+  - :p:`fls_5v6TR7oqOwFM`
+  - :p:`fls_J6ydUCCJp1Sn`
+  - :p:`fls_0HHC1iOk5dwz`
+  - :p:`fls_QZWTS0Giy3I3`
+  - :p:`fls_KRQxdSav1KBA`
+  - :p:`fls_Mcpwyvz47SoG`
+  - :p:`fls_34AQ9g7xhdUj`
+  - :p:`fls_62OcWZaVN9hh`
+  - :p:`fls_vQ3tHg9XmDkF`
+  - :p:`fls_F999gqcBfff9`
+  - :p:`fls_9GDElCkL1UbH`
+  - :p:`fls_0eATa6RtDNtA`
+  - :p:`fls_lDkPMB5UI58B`
+  - :p:`fls_mCISAdm7sjRs`
+  - :p:`fls_nHt0LVSiwTB3`
+  - :p:`fls_sLCBZ3vG1AWs`
+  - :p:`fls_CVfHkJq1PixR`
+  - :p:`fls_YppNCEPMYqWJ`
+  - :p:`fls_SZmiJjI43fQL`
+  - :p:`fls_ipWTrhF4xakC`
+  - :p:`fls_z2UkZX5Qdmws`
+  - :p:`fls_U46IXItEKMCB`
+  - :p:`fls_VrpaTruoBwtF`
+  - :p:`fls_awJeqcAHn5O3`
+  - :p:`fls_ab4vhq4nwn7f`
+  - :p:`fls_a09614kgsspt`
+  - :p:`fls_8df018q7y6g`
+  - :p:`fls_1nnhjcgy8kdh`
+  - :p:`fls_8imzo7agyx0k`
+  - :p:`fls_f1puss9t4btz`
+  - :p:`fls_hrml95g2txcj`
+  - :p:`fls_8fbhreyynhid`
+  - :p:`fls_fjcv1nm8tlgf`
+  - :p:`fls_cmowpfrcelke`
+  - :p:`fls_oo2ynd8e1ys6`
+  - :p:`fls_fnywefl9nty2`
+  - :p:`fls_1f4pc612f2a8`
+  - :p:`fls_onutb0b9p9zj`
+  - :p:`fls_asfrqemqviad`
+  - :p:`fls_8echqk9po1cf`
+  - :p:`fls_x2s6ydvj5zyd`
+  - :p:`fls_hholzcbp5u3n`
+  - :p:`fls_ynibdcke3etb`
+  - :p:`fls_6dgfieyxdan0`
+  - :p:`fls_qzo1torhv5i3`
+  - :p:`fls_u0gwo0s2l0tn`
+  - :p:`fls_3ww5gbk9w4ys`
+  - :p:`fls_657knnsobdyu`
+  - :p:`fls_m942dwwmr2cl`
+  - :p:`fls_np33oqrz33mp`
+  - :p:`fls_atdpr8be2o2r`
+  - :p:`fls_fbgwb3pdfgz`
+  - :p:`fls_8tbxq95x06yt`
+  - :p:`fls_9oy9zo3x3fy3`
+  - :p:`fls_pdgj2xekdead`
+  - :p:`fls_4uoi6k8r7mvc`
+  - :p:`fls_fjaz4m90cagr`
+  - :p:`fls_by21pey7k423`
+  - :p:`fls_qplsh3pdqitq`
+  - :p:`fls_u9sl7h4i8hqu`
+  - :p:`fls_sb2b8gszzaxq`
+  - :p:`fls_ld7lbvqms5i6`
+  - :p:`fls_ljz3sxmfzflm`
+  - :p:`fls_gfu267bpl9ql`
+  - :p:`fls_dfajs3xaxbv`
+  - :p:`fls_b60omrhc7t73`
+  - :p:`fls_2dajkhq58cdp`
+  - :p:`fls_Gr1ixJ9vFjUm`
+  - :p:`fls_wLVeE6cNG8oa`
+  - :p:`fls_wf11yp1jwf53`
+  - :p:`fls_ltEygvWDtHXE`
+  - :p:`fls_97v4fnekrRXI`
+  - :p:`fls_d7ofrq3777kq`
+  - :p:`fls_bC60ZSC9yUOI`
+  - :p:`fls_9pl4629t54yq`
+  - :p:`fls_r7gzxo16esri`
+  - :p:`fls_K2joRfYeH1wJ`
+  - :p:`fls_mpq7gicosgkt`
+  - :p:`fls_okVOYzTT6fBK`
+  - :p:`fls_Qnfsm4lntYL0`
+  - :p:`fls_lEr4iqwdBcbA`
+  - :p:`fls_zJQ4LecT1HYd`
+  - :p:`fls_knv1affr2o8t`
+  - :p:`fls_bzhz5wjd90ii`
+  - :p:`fls_kM6dZv3PaNqT`
+  - :p:`fls_Lc8EwS5rYpBn`
+  - :p:`fls_17ag0wzdbxv6`
+  - :p:`fls_dFnjLIUxMlRH`
+  - :p:`fls_e02um1gb89d0`
+  - :p:`fls_gb3mpt5rxjoa`
+  - :p:`fls_r38TXWKQPjxv`
 
 - `Lint against repeated #[repr(..)] attributes <https://github.com/rust-lang/rust/pull/157036>`_
 

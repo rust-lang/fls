@@ -436,7 +436,7 @@ supplied :t:`type` of the :t:`binding argument` fulfills the required
 :t:`[trait bound]s` of the :t:`associated type`.
 
 :dp:`fls_gb3mpt5rxjoa`
-A :t:`constant argument` is conformant with a :t:`constant parameter` when the :t:`[type]s` of the :t:`constant argument` and the :t:`constant parameter` are :t:`unifiable`.
+A :t:`constant argument` is conformant with a :t:`constant parameter` when the :t:`[type]s` of the :t:`constant argument`, after any applicable :t:`type coercion`, and the :t:`constant parameter` are :t:`unifiable`.
 
 :dp:`fls_kdeltu9dsd0d`
 A :t:`lifetime argument` is conformant with a :t:`lifetime parameter` when it

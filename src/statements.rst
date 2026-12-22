@@ -87,7 +87,7 @@ The :t:`expected type` of the :t:`pattern` of the :t:`let statement` is determin
   If the :t:`let statement` lacks a :t:`type ascription` and a :t:`let initializer`, then the :t:`expected type` is the :t:`inferred type`.
 
 * :dp:`fls_r38TXWKQPjxv`
-  If the :t:`let statement` lacks a :t:`type ascription`, then the :t:`expected type` is the :t:`type` of the :t:`let initializer`.
+  If the :t:`let statement` lacks a :t:`type ascription`, then the :t:`expected type` is the :t:`type` of the :t:`let initializer`, after any applicable :t:`never type adjustment`.
 
 * :dp:`fls_6QSdwF4pzjoe`
   Otherwise the :t:`expected type` is the :t:`type` specified by the :t:`type ascription`.
