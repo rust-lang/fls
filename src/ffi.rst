@@ -217,11 +217,11 @@ External Block Functions
 :dp:`fls_v24ino4hix3m`
 An :t:`external block function` is a :t:`function` declared within an :t:`external block`.
 
-:dp:`fls_qwchgvvnp0qe`
-An :t:`external block function` that is not :t:`ABI` ``extern "custom"`` shall not be subject to :t:`[function qualifier]s` ``async``, ``const``, and ``extern``.
-
 :dp:`fls_gien9q5mix1l`
 An :t:`external block function` with :t:`ABI` ``extern "custom"`` shall not be subject to :t:`[function qualifier]s` ``safe``, ``async``, ``const``, and ``extern``.
+
+:dp:`fls_qwchgvvnp0qe`
+An :t:`external block function` that is not :t:`ABI` ``extern "custom"`` shall not be subject to :t:`[function qualifier]s` ``async``, ``const``, and ``extern``.
 
 :dp:`fls_w00qi1gx204e`
 An :t:`external block function` inherits the :t:`ABI` of its enclosing :t:`external block`.
