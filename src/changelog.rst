@@ -37,6 +37,8 @@ Language changes in Rust 1.100.0
 
   - New section: :ref:`fls_ggxAixZc7NB4`
 
+  - New glossary entry: :t:`external custom function`
+
 - `Extend dropping_references, dropping_copy_types and undropped_manually_drops lints to drop_in_place <https://github.com/rust-lang/rust/pull/160229>`_
 
 - `Unfulfilled_lint_expectations no longer fires on #[expect(dead_code)] inside code that is covered by a dead parents' diagnostic <https://github.com/rust-lang/rust/pull/161005>`_
