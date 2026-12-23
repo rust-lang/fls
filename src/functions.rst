@@ -286,7 +286,7 @@ External Custom Functions
 .. rubric:: Legality Rules
 
 :dp:`fls_rbOwmkfYpFx0`
-An :dt:`external custom function` is an :t:`external function` with :t:`ABI` ``extern "custom"``.
+An :t:`external custom function` is a :t:`function` with :t:`ABI` ``extern "custom"``.
 
 :dp:`fls_1aymyEbzrj0t`
 An :t:`external custom function` can only be called via :t:`inline assembly`.
