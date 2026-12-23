@@ -377,7 +377,7 @@ Attribute ``cold``
 to be called.
 
 :dp:`fls_7YhbREaqCrSL`
-:t:`Attribute` :c:`cold` shall not be applied to an :t:`external custom function`.
+:t:`Attribute` :c:`cold` shall not be applied to an :t:`external custom function` that has a :t:`function body`.
 
 .. rubric:: Examples
 
