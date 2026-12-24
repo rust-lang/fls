@@ -1504,7 +1504,7 @@ An :dt:`external block function` is a :t:`function` declared within an :t:`exter
 external custom function
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-An :dt:`external custom function` is an :t:`external function` with :t:`ABI` ``extern "custom"``.
+An :dt:`external custom function` is a :t:`function` with :t:`ABI` ``extern "custom"``.
 
 external function
 ^^^^^^^^^^^^^^^^^
