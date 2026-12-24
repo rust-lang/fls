@@ -1060,6 +1060,18 @@ The :t:`return type` of a :t:`function pointer type` is determined as follows:
 * :dp:`fls_KcI6yK0P8Onn`
   Otherwise the :t:`return type` is the :t:`unit type`.
 
+:dp:`fls_AofkrceimFIA`
+A :t:`function pointer type` with :t:`ABI` ``extern "custom"`` shall be subject to the following restrictions:
+
+* :dp:`fls_6jmk4s32xoh2`
+  It is an :t:`unsafe function pointer type`.
+
+* :dp:`fls_w0e1ugk23mrm`
+  It lacks :t:`[function pointer type parameter]s`.
+
+* :dp:`fls_21vcbu0u1gmg`
+  It either lacks a :s:`ReturnTypeWithoutBounds` or has a :s:`ReturnTypeWithoutBounds` of the form ``-> ()``.
+
 .. rubric:: Undefined Behavior
 
 :dp:`fls_52thmi9hnoks`

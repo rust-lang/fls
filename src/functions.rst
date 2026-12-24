@@ -276,3 +276,38 @@ An :t:`external function` can only be a :t:`variadic function` if it is a :t:`C-
    }
 
    unsafe extern "C" fn f(mut ap: ...) { }
+
+
+.. _fls_ggxAixZc7NB4:
+
+External Custom Functions
+-------------------------
+
+.. rubric:: Legality Rules
+
+:dp:`fls_rbOwmkfYpFx0`
+An :t:`external custom function` is a :t:`function` with :t:`ABI` ``extern "custom"``.
+
+:dp:`fls_1aymyEbzrj0t`
+An :t:`external custom function` can only be called via :t:`inline assembly`.
+
+:dp:`fls_pSTJm8QhaYDB`
+An :t:`external custom function` that has a :t:`function body` shall be a :t:`naked function`.
+
+:dp:`fls_US3VNR9VTsJB`
+The :t:`function signature` of an :t:`external custom function` shall be subject to the following restrictions:
+
+* :dp:`fls_mx4XtXBLly4l`
+  It has :t:`function qualifier` ``unsafe``.
+
+* :dp:`fls_CDQPbpDcpO7I`
+  It lacks :t:`[function parameter]s`.
+
+* :dp:`fls_TyHpby3L2Wjb`
+  It lacks :t:`[generic parameter]s`.
+
+* :dp:`fls_WmbMBco821OF`
+  It lacks :t:`function qualifier` ``async``.
+
+* :dp:`fls_651fRaycdy6h`
+  Its :t:`return type` is the :t:`unit type`, and this type can either be omitted or explicitly stated as :s:`ReturnType`.
