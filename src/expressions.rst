@@ -3807,7 +3807,7 @@ Loop Expressions
        Label? LoopContent
 
    Label ::=
-       $$'$$ NonKeywordIdentifier $$:$$
+       $$'$$ (NonKeywordIdentifier | RawIdentifier) $$:$$
 
    LoopContent ::=
        ForLoopExpression
@@ -4113,7 +4113,7 @@ Loop Labels
 .. syntax::
 
    LabelIndication ::=
-       $$'$$ NonKeywordIdentifier
+       $$'$$ (NonKeywordIdentifier | RawIdentifier)
 
 .. rubric:: Legality Rules
 
