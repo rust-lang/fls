@@ -257,7 +257,7 @@ Where Clauses
 .. syntax::
 
    WhereClause ::=
-       $$where$$ WhereClausePredicateList
+       $$where$$ WhereClausePredicateList?
 
    WhereClausePredicateList ::=
        WhereClausePredicate ($$,$$ WhereClausePredicate)* $$,$$?
@@ -306,6 +306,8 @@ It is a static error to create a :t:`trivial predicate` that does not hold.
 .. rubric:: Examples
 
 .. code-block:: rust
+
+   struct EmptyClause where {}
 
    struct Clause<T> where T: Iterator {
        field: T
