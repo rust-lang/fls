@@ -39,6 +39,10 @@ Language changes in Rust 1.100.0
 FLS maintenance
 ---------------
 
+Allow empty where clauses:
+
+- Changed syntax: :s:`WhereClause`
+
 Specify supported CPU architectures:
 
 - Changed syntax: :s:`FeatureList`
