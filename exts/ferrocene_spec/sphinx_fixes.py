@@ -3,6 +3,23 @@
 
 from docutils import nodes
 from sphinx.transforms import SphinxTransform, SortIds
+from sphinx.writers.html5 import HTML5Translator
+
+
+class SpecHTMLTranslator(HTML5Translator):
+    def add_secnumber(self, node):
+        secnumber = self.get_secnumber(node)
+        if secnumber and isinstance(node.parent, nodes.section):
+            for id in node.parent["ids"]:
+                if id.startswith("fls_"):
+                    number = ".".join(map(str, secnumber)) + self.secnumber_suffix
+                    self.body.append(
+                        '<a class="section-number" '
+                        f'href="#{self.encode(id)}" title="{self.encode(id)}">'
+                        f"{self.encode(number)}</a>"
+                    )
+                    return
+        super().add_secnumber(node)
 
 
 # Sphinx by default sorts all ids of the form `id[0-9]+` to the end.
@@ -45,5 +62,6 @@ def normalize_fls_id(id):
 
 
 def setup(app):
+    app.set_translator("html", SpecHTMLTranslator)
     app.add_transform(FerroceneSortIds)
     app.add_post_transform(NormalizeFlsReferences)

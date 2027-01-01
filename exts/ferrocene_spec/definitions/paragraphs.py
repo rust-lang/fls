@@ -71,7 +71,9 @@ def collect_items_in_document(app, nodes_to_collect):
 
 
 def replace_id_node(app, node, paragraph):
-    new = nodes.inline()
+    new = nodes.reference(
+        "", "", refuri=f"#{paragraph.id}", internal=True, reftitle=paragraph.id
+    )
     new["ids"].append(paragraph.id)
     new["classes"].append("spec-paragraph-id")
     new += nodes.Text(paragraph.number(app.env))
